@@ -4,16 +4,19 @@ from rest_framework import serializers
 
 from apps.explanations.serializers import AIExplanationSerializer
 from apps.explanations.services import get_explanation_for_profession, get_user_profession
+from apps.reactions.models import Reaction
 
 from .models import TechnologyUpdate
 
 
 class TechnologyUpdateListSerializer(serializers.ModelSerializer):
-    """Summary serializer for published technology updates with user-matched explanation."""
+    """Summary serializer for published technology updates with explanation & reactions."""
 
     user_profession_explanation = serializers.SerializerMethodField()
     has_profession_explanation = serializers.SerializerMethodField()
     explanation_status = serializers.SerializerMethodField()
+    fire_count = serializers.SerializerMethodField()
+    user_has_reacted = serializers.SerializerMethodField()
 
     class Meta:
         model = TechnologyUpdate
@@ -27,6 +30,8 @@ class TechnologyUpdateListSerializer(serializers.ModelSerializer):
             "category",
             "image_url",
             "status",
+            "fire_count",
+            "user_has_reacted",
             "has_profession_explanation",
             "explanation_status",
             "user_profession_explanation",
@@ -65,6 +70,25 @@ class TechnologyUpdateListSerializer(serializers.ModelSerializer):
         if explanation is None:
             return "unavailable_for_profession"
         return "available"
+
+    def get_fire_count(self, obj: TechnologyUpdate) -> int:
+        annotated = getattr(obj, "fire_count", None)
+        if annotated is not None:
+            return int(annotated)
+        return obj.reactions.filter(reaction_type=Reaction.ReactionType.FIRE).count()
+
+    def get_user_has_reacted(self, obj: TechnologyUpdate) -> bool:
+        annotated = getattr(obj, "user_has_reacted", None)
+        if annotated is not None:
+            return bool(annotated)
+        request = self.context.get("request")
+        user = getattr(request, "user", None) if request else None
+        if not user or not user.is_authenticated:
+            return False
+        return obj.reactions.filter(
+            user=user,
+            reaction_type=Reaction.ReactionType.FIRE,
+        ).exists()
 
 
 class TechnologyUpdateDetailSerializer(TechnologyUpdateListSerializer):
