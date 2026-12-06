@@ -26,11 +26,15 @@ def health_check(request):
     )
 
 
+from apps.accounts.views import ProfileView
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("accounts/", include("allauth.urls")),
     path("api/health/", health_check, name="api-health"),
     path("api/auth/", include("apps.accounts.urls")),
+    path("api/profile/", ProfileView.as_view(), name="api-profile"),
+    path("api/professions/", include("apps.professions.urls")),
 ]
 
 if settings.DEBUG:

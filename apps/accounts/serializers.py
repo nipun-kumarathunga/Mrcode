@@ -5,9 +5,14 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
-from .services import needs_profile_completion, normalize_email
+from apps.professions.models import Profession
+from apps.professions.serializers import ProfessionSerializer
+
+from .models import UserProfile
+from .services import needs_profile_completion, normalize_email, normalize_interest_names
 
 User = get_user_model()
+MAX_PROFILE_PICTURE_BYTES = 5 * 1024 * 1024
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -46,6 +51,11 @@ class RegisterSerializer(serializers.Serializer):
     password = serializers.CharField(write_only=True, style={"input_type": "password"})
     confirm_password = serializers.CharField(
         write_only=True, style={"input_type": "password"}
+    )
+    profession_id = serializers.PrimaryKeyRelatedField(
+        queryset=Profession.objects.filter(is_active=True),
+        required=False,
+        allow_null=True,
     )
 
     def validate_username(self, value: str) -> str:
@@ -165,3 +175,78 @@ class PasswordChangeSerializer(serializers.Serializer):
                 {"confirm_password": ["Passwords do not match."]}
             )
         return attrs
+
+
+class ProfileSerializer(serializers.ModelSerializer):
+    """Read-only user profile representation combining User, Profession, and Interests."""
+
+    username = serializers.CharField(source="user.username", read_only=True)
+    email = serializers.EmailField(source="user.email", read_only=True)
+    is_email_verified = serializers.BooleanField(
+        source="user.is_email_verified", read_only=True
+    )
+    account_created_at = serializers.DateTimeField(
+        source="user.date_joined", read_only=True
+    )
+    profession = ProfessionSerializer(read_only=True)
+    interests = serializers.SerializerMethodField()
+    needs_profile_completion = serializers.SerializerMethodField()
+
+    class Meta:
+        model = UserProfile
+        fields = (
+            "username",
+            "email",
+            "is_email_verified",
+            "account_created_at",
+            "full_name",
+            "profile_picture",
+            "profession",
+            "interests",
+            "needs_profile_completion",
+            "updated_at",
+        )
+        read_only_fields = fields
+
+    def get_interests(self, obj: UserProfile) -> list[str]:
+        return [interest.name for interest in obj.interests.all()]
+
+    def get_needs_profile_completion(self, obj: UserProfile) -> bool:
+        return needs_profile_completion(obj.user)
+
+
+class InterestsListField(serializers.Field):
+    """Accept either a JSON list of strings or a comma-separated string."""
+
+    def to_internal_value(self, data):
+        if isinstance(data, list):
+            return normalize_interest_names(data)
+        if isinstance(data, str):
+            return normalize_interest_names(data)
+        raise serializers.ValidationError(
+            "Interests must be a list of strings or a comma-separated string."
+        )
+
+    def to_representation(self, value):
+        return list(value)
+
+
+class ProfileUpdateSerializer(serializers.Serializer):
+    """Validate partial profile updates (full name, profession, interests, avatar)."""
+
+    full_name = serializers.CharField(max_length=150, required=False, allow_blank=True)
+    profession_id = serializers.PrimaryKeyRelatedField(
+        queryset=Profession.objects.filter(is_active=True),
+        required=False,
+        allow_null=True,
+    )
+    interests = InterestsListField(required=False)
+    profile_picture = serializers.ImageField(required=False, allow_null=True)
+    remove_profile_picture = serializers.BooleanField(required=False, default=False)
+
+    def validate_profile_picture(self, image):
+        if image is not None and image.size > MAX_PROFILE_PICTURE_BYTES:
+            raise serializers.ValidationError(
+                "Profile picture file size must be 5 MB or smaller."
+            )
+        return image

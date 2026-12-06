@@ -87,7 +87,14 @@ def send_verification_email(user: User, request=None) -> None:
 
 
 @transaction.atomic
-def register_user(*, username: str, email: str, password: str, request=None) -> User:
+def register_user(
+    *,
+    username: str,
+    email: str,
+    password: str,
+    profession=None,
+    request=None,
+) -> User:
     """Create an unverified user, sync Allauth EmailAddress, and send verification email."""
     clean_username = username.strip()
     clean_email = normalize_email(email)
@@ -98,6 +105,12 @@ def register_user(*, username: str, email: str, password: str, request=None) -> 
         password=password,
         is_email_verified=False,
     )
+    if profession is not None:
+        profile = get_or_create_user_profile(user)
+        profile.profession = profession
+        profile.save(update_fields=["profession", "updated_at"])
+        user.profile = profile
+
     EmailAddress.objects.update_or_create(
         user=user,
         email=clean_email,
@@ -249,3 +262,90 @@ def sync_google_email_verification(user: User, *, email_verified: bool) -> None:
         email=clean_email,
         defaults={"verified": email_verified, "primary": True},
     )
+
+
+_UNSET = object()
+
+
+def get_or_create_user_profile(user: User):
+    """Fetch or lazily create UserProfile with prefetched profession & interests."""
+    from .models import UserProfile
+
+    profile, _ = UserProfile.objects.get_or_create(
+        user=user,
+        defaults={"full_name": f"{user.first_name} {user.last_name}".strip()},
+    )
+    return (
+        UserProfile.objects.select_related("user", "profession")
+        .prefetch_related("interests")
+        .get(pk=profile.pk)
+    )
+
+
+def normalize_interest_names(raw_interests: list[str] | str) -> list[str]:
+    """Normalize interest strings into a deduplicated list preserving order."""
+    if isinstance(raw_interests, str):
+        items = [part.strip() for part in raw_interests.split(",")]
+    else:
+        items = [str(part).strip() for part in raw_interests]
+
+    seen: set[str] = set()
+    cleaned: list[str] = []
+    for item in items:
+        if not item:
+            continue
+        key = item.lower()
+        if key not in seen:
+            seen.add(key)
+            cleaned.append(item[:80])
+    return cleaned
+
+
+@transaction.atomic
+def update_user_profile(
+    user: User,
+    *,
+    full_name=_UNSET,
+    profession=_UNSET,
+    interests=_UNSET,
+    profile_picture=_UNSET,
+    remove_profile_picture: bool = False,
+):
+    """Update a user's profile attributes, profession, avatar, and normalized interests."""
+    from .models import UserInterest
+
+    profile = get_or_create_user_profile(user)
+    update_fields: list[str] = []
+
+    if full_name is not _UNSET:
+        profile.full_name = (full_name or "").strip()
+        update_fields.append("full_name")
+
+    if profession is not _UNSET:
+        profile.profession = profession
+        update_fields.append("profession")
+
+    if remove_profile_picture and profile.profile_picture:
+        profile.profile_picture.delete(save=False)
+        profile.profile_picture = None
+        update_fields.append("profile_picture")
+    elif profile_picture is not _UNSET and profile_picture is not None:
+        if profile.profile_picture:
+            profile.profile_picture.delete(save=False)
+        profile.profile_picture = profile_picture
+        update_fields.append("profile_picture")
+
+    if update_fields:
+        update_fields.append("updated_at")
+        profile.save(update_fields=update_fields)
+
+    if interests is not _UNSET:
+        cleaned_names = normalize_interest_names(interests or [])
+        profile.interests.all().delete()
+        UserInterest.objects.bulk_create(
+            [UserInterest(profile=profile, name=name) for name in cleaned_names]
+        )
+
+    refreshed = get_or_create_user_profile(user)
+    user.profile = refreshed
+    return refreshed
