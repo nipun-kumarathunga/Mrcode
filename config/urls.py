@@ -36,6 +36,7 @@ urlpatterns = [
     path("api/profile/", ProfileView.as_view(), name="api-profile"),
     path("api/professions/", include("apps.professions.urls")),
     path("api/updates/", include("apps.updates.urls")),
+    path("api/integrations/", include("apps.integrations.urls")),
 ]
 
 if settings.DEBUG:
