@@ -1,0 +1,76 @@
+:root {
+  --mrcode-navy: #0f2850;
+  --mrcode-navy-dark: #091a36;
+  --mrcode-light-blue: #eaf2ff;
+  --mrcode-accent: #2563eb;
+  --mrcode-border: #d7e3f4;
+  --mrcode-bg: #f7faff;
+}
+
+body {
+  background-color: var(--mrcode-bg);
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar-mrcode {
+  background-color: var(--mrcode-navy);
+}
+
+.btn-navy {
+  background-color: var(--mrcode-navy);
+  border-color: var(--mrcode-navy);
+  color: #ffffff;
+}
+
+.btn-navy:hover,
+.btn-navy:focus {
+  background-color: var(--mrcode-navy-dark);
+  border-color: var(--mrcode-navy-dark);
+  color: #ffffff;
+}
+
+.btn-outline-navy {
+  color: var(--mrcode-navy);
+  border-color: var(--mrcode-navy);
+}
+
+.btn-outline-navy:hover {
+  background-color: var(--mrcode-navy);
+  color: #ffffff;
+}
+
+.card-mrcode {
+  background-color: #ffffff;
+  border: 1px solid var(--mrcode-border);
+  border-radius: 0.75rem;
+}
+
+.badge-profession {
+  background-color: var(--mrcode-light-blue);
+  color: var(--mrcode-navy);
+  border: 1px solid var(--mrcode-border);
+  font-weight: 600;
+}
+
+.explanation-box {
+  background-color: var(--mrcode-light-blue);
+  border-left: 4px solid var(--mrcode-accent);
+  border-radius: 0.5rem;
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, var(--mrcode-navy) 0%, #1a4480 100%);
+  color: #ffffff;
+  border-radius: 1rem;
+}
+
+.avatar-preview {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--mrcode-border);
+}

@@ -37,6 +37,7 @@ urlpatterns = [
     path("api/professions/", include("apps.professions.urls")),
     path("api/updates/", include("apps.updates.urls")),
     path("api/integrations/", include("apps.integrations.urls")),
+    path("", include("apps.portal.urls")),
 ]
 
 if settings.DEBUG:

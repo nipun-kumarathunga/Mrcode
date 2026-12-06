@@ -1,0 +1,42 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Mr.CODE Portal — Personalized Technology Intelligence{% endblock %}
+
+{% block content %}
+<div class="hero-banner p-4 p-md-5 mb-4 shadow-sm">
+  <div class="row align-items-center">
+    <div class="col-lg-8">
+      <span class="badge bg-light text-dark mb-3">BISSS 2027 Student Symposium · USJP</span>
+      <h1 class="display-6 fw-bold mb-3">Technology Updates Explained for Your Profession</h1>
+      <p class="lead mb-4 opacity-90">
+        Mr.CODE collects emerging technology updates and delivers clear, AI-curated explanations tailored to your field — whether you are a Software Developer, Healthcare Professional, Business Owner, Educator, or University Student.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'portal:register' %}" class="btn btn-light fw-semibold px-4">Create Account</a>
+        <a href="{% url 'portal:login' %}" class="btn btn-outline-light px-4">Sign In</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card card-mrcode h-100 p-3">
+      <h5 class="fw-semibold text-primary-emphasis">Profession-Specific AI Insights</h5>
+      <p class="text-muted mb-0">Read the exact implications of each technology update for your specific profession alongside the general summary and original source.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-mrcode h-100 p-3">
+      <h5 class="fw-semibold text-primary-emphasis">Verified &amp; Secure Access</h5>
+      <p class="text-muted mb-0">Supports email-verified registration, JWT &amp; session authentication, password reset flows, and Google OAuth 2.0 integration.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-mrcode h-100 p-3">
+      <h5 class="fw-semibold text-primary-emphasis">Interactive Fire Reactions</h5>
+      <p class="text-muted mb-0">Explore curated updates by category or search keyword and highlight impactful breakthroughs with Fire reactions.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

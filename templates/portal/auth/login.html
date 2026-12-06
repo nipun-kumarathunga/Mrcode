@@ -1,0 +1,41 @@
+{% extends "portal/base.html" %}
+
+{% block title %}Login — Mr.CODE Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card card-mrcode shadow-sm p-4">
+      <h2 class="h4 fw-bold mb-1">Sign in to Mr.CODE</h2>
+      <p class="text-muted small mb-4">Use your username or email address to continue.</p>
+
+      {% include "portal/partials/form_errors.html" with form=form %}
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label for="{{ field.id_for_label }}" class="form-label fw-medium">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+              <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <div class="d-flex justify-content-end mb-3">
+          <a href="{% url 'portal:password-reset' %}" class="small">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-navy w-100 mb-3">Sign In</button>
+      </form>
+
+      <div class="text-center text-muted small my-2">OR</div>
+      {% include "portal/partials/google_button.html" %}
+
+      <p class="text-center small text-muted mt-3 mb-0">
+        New to Mr.CODE? <a href="{% url 'portal:register' %}">Create an account</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
