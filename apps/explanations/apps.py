@@ -1,0 +1,7 @@
+from django.apps import AppConfig
+
+
+class ExplanationsConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.explanations"
+    verbose_name = "AI Explanations"
