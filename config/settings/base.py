@@ -139,7 +139,7 @@ else:
 AUTH_USER_MODEL = "accounts.User"
 
 AUTHENTICATION_BACKENDS = [
-    "django.contrib.auth.backends.ModelBackend",
+    "apps.accounts.backends.UsernameOrEmailBackend",
     "allauth.account.auth_backends.AuthenticationBackend",
 ]
 
@@ -193,6 +193,8 @@ REST_FRAMEWORK = {
         "user": "120/minute",
         "login": "10/minute",
         "register": "10/minute",
+        "verification_resend": "5/minute",
+        "password_reset": "5/minute",
     },
 }
 
@@ -223,11 +225,19 @@ DEFAULT_FROM_EMAIL = os.environ.get(
     "DEFAULT_FROM_EMAIL", "Mr.CODE Portal <noreply@mrcode.local>"
 )
 
-# Django Allauth Base Settings (expanded in Stage 02)
+# Django Allauth & Login Routing
+LOGIN_URL = "/auth/login/"
+LOGIN_REDIRECT_URL = "/dashboard/"
+LOGOUT_REDIRECT_URL = "/"
+
+ACCOUNT_ADAPTER = "apps.accounts.adapters.CustomAccountAdapter"
+SOCIALACCOUNT_ADAPTER = "apps.accounts.adapters.CustomSocialAccountAdapter"
 ACCOUNT_LOGIN_METHODS = {"username", "email"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "username*", "password1*", "password2*"]
 ACCOUNT_UNIQUE_EMAIL = True
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+SOCIALACCOUNT_AUTO_SIGNUP = True
+SOCIALACCOUNT_LOGIN_ON_GET = False
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = False
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = False
 
@@ -238,7 +248,7 @@ SOCIALACCOUNT_PROVIDERS = {
     "google": {
         "SCOPE": ["profile", "email"],
         "AUTH_PARAMS": {"access_type": "online"},
-        "VERIFIED_EMAIL": True,
+        "VERIFIED_EMAIL": False,
         **(
             {
                 "APP": {
