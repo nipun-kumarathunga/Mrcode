@@ -35,6 +35,7 @@ urlpatterns = [
     path("api/auth/", include("apps.accounts.urls")),
     path("api/profile/", ProfileView.as_view(), name="api-profile"),
     path("api/professions/", include("apps.professions.urls")),
+    path("api/updates/", include("apps.updates.urls")),
 ]
 
 if settings.DEBUG:
