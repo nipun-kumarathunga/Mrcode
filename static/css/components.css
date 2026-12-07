@@ -251,24 +251,16 @@
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
 }
 
-.hero-stacked-title {
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-}
-
-.hero-brand-line {
-  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
-  font-weight: 700;
-}
-
-.hero-typing-line {
-  font-size: clamp(2.85rem, 6vw, 4.75rem);
+.hero-typing-stage {
+  font-size: clamp(2.85rem, 6.5vw, 5.1rem);
   font-weight: 800;
-  min-height: 1.12em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  min-height: 2.2em;
 }
 
 .typing-word {
-  background: linear-gradient(100deg, var(--mrcode-navy) 0%, var(--mrcode-blue) 60%, var(--mrcode-green-dark) 100%);
+  background: linear-gradient(100deg, var(--mrcode-navy) 0%, var(--mrcode-blue) 58%, var(--mrcode-green-dark) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -277,50 +269,13 @@
 .typing-cursor {
   color: var(--mrcode-green);
   font-weight: 400;
-  margin-left: 2px;
+  margin-left: 3px;
   animation: mrcodeBlink 0.9s steps(2, start) infinite;
 }
 
 @keyframes mrcodeBlink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
-}
-
-.hero-sub-line {
-  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
-  font-weight: 700;
-}
-
-.flowing-tagline-wrap {
-  display: inline-block;
-  overflow: hidden;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--mrcode-light-blue) 0%, var(--mrcode-green-soft) 50%, var(--mrcode-light-blue) 100%);
-  background-size: 200% 100%;
-  border: 1px solid #CBE4E0;
-  animation: mrcodeFlowBg 6s ease-in-out infinite;
-}
-
-.flowing-tagline {
-  font-weight: 600;
-  font-size: 0.95rem;
-  background: linear-gradient(90deg, var(--mrcode-navy) 0%, var(--mrcode-blue) 45%, var(--mrcode-green-dark) 75%, var(--mrcode-navy) 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: mrcodeTextFlow 5s linear infinite;
-}
-
-@keyframes mrcodeFlowBg {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-@keyframes mrcodeTextFlow {
-  0% { background-position: 0% center; }
-  100% { background-position: 200% center; }
 }
 
 .character-stage {

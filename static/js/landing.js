@@ -13,7 +13,15 @@
       return;
     }
 
-    const words = ["Learn", "Understand", "Implement"];
+    const rawPhrases = target.dataset.phrases || "";
+    const words = rawPhrases
+      .split("|")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (!words.length) {
+      return;
+    }
+
     if (prefersReducedMotion) {
       target.textContent = words[0];
       return;
@@ -31,26 +39,26 @@
         if (charIndex <= 0) {
           isDeleting = false;
           wordIndex = (wordIndex + 1) % words.length;
-          window.setTimeout(tick, 280);
+          window.setTimeout(tick, 260);
           return;
         }
-        window.setTimeout(tick, 55);
+        window.setTimeout(tick, 42);
       } else {
         charIndex += 1;
         target.textContent = currentWord.slice(0, charIndex);
         if (charIndex >= currentWord.length) {
           isDeleting = true;
-          window.setTimeout(tick, 1450);
+          window.setTimeout(tick, 1550);
           return;
         }
-        window.setTimeout(tick, 95);
+        window.setTimeout(tick, 75);
       }
     }
 
     window.setTimeout(() => {
       isDeleting = true;
       tick();
-    }, 1300);
+    }, 1400);
   }
 
   function initTechNetworkCanvas() {
