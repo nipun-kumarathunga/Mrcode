@@ -1,5 +1,8 @@
 """Temporary Bootstrap 5 portal views wired directly to backend domain services."""
 
+import logging
+from smtplib import SMTPException
+
 from allauth.socialaccount.models import SocialApp
 from django.conf import settings
 from django.contrib import messages
@@ -38,6 +41,7 @@ from apps.updates.services import (
 
 from .decorators import verified_login_required
 from .forms import (
+    PasswordResetRequestForm,
     PortalLoginForm,
     PortalPasswordChangeForm,
     PortalPasswordResetConfirmForm,
@@ -45,8 +49,9 @@ from .forms import (
     ProfileCompletionForm,
     ProfileUpdateForm,
     ResendVerificationForm,
-    PasswordResetRequestForm,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def _is_google_oauth_configured() -> bool:
@@ -81,19 +86,27 @@ def register_view(request):
     if request.method == "POST":
         form = PortalRegisterForm(request.POST)
         if form.is_valid():
-            user = register_user(
-                username=form.cleaned_data["username"],
-                email=form.cleaned_data["email"],
-                password=form.cleaned_data["password"],
-                profession=form.cleaned_data.get("profession"),
-                request=request,
-            )
-            request.session["pending_verification_email"] = user.email
-            messages.success(
-                request,
-                "Account created! Please check your email for the verification link.",
-            )
-            return redirect("portal:verification-pending")
+            try:
+                user = register_user(
+                    username=form.cleaned_data["username"],
+                    email=form.cleaned_data["email"],
+                    password=form.cleaned_data["password"],
+                    profession=form.cleaned_data.get("profession"),
+                    request=request,
+                )
+            except (SMTPException, OSError):
+                logger.exception("SMTP failure while sending registration verification email.")
+                messages.error(
+                    request,
+                    "Unable to send the verification email due to an SMTP configuration or connection error. Please check your email settings and try again.",
+                )
+            else:
+                request.session["pending_verification_email"] = user.email
+                messages.success(
+                    request,
+                    "Account created! Please check your email for the verification link.",
+                )
+                return redirect("portal:verification-pending")
     else:
         form = PortalRegisterForm()
 
@@ -175,11 +188,19 @@ def verification_pending_view(request):
     if request.method == "POST":
         form = ResendVerificationForm(request.POST)
         if form.is_valid():
-            message = resend_verification_email(
-                email=form.cleaned_data["email"], request=request
-            )
-            request.session["pending_verification_email"] = form.cleaned_data["email"]
-            messages.info(request, message)
+            try:
+                message = resend_verification_email(
+                    email=form.cleaned_data["email"], request=request
+                )
+            except (SMTPException, OSError):
+                logger.exception("SMTP failure while resending verification email.")
+                messages.error(
+                    request,
+                    "Unable to send verification email right now. Please check SMTP settings and try again.",
+                )
+            else:
+                request.session["pending_verification_email"] = form.cleaned_data["email"]
+                messages.info(request, message)
             return redirect("portal:verification-pending")
     else:
         form = ResendVerificationForm(initial={"email": initial_email})
@@ -212,10 +233,18 @@ def password_reset_request_view(request):
     if request.method == "POST":
         form = PasswordResetRequestForm(request.POST)
         if form.is_valid():
-            message = send_password_reset_email(
-                email=form.cleaned_data["email"], request=request
-            )
-            messages.success(request, message)
+            try:
+                message = send_password_reset_email(
+                    email=form.cleaned_data["email"], request=request
+                )
+            except (SMTPException, OSError):
+                logger.exception("SMTP failure while sending password reset email.")
+                messages.error(
+                    request,
+                    "Unable to send password reset email right now. Please check SMTP settings and try again.",
+                )
+            else:
+                messages.success(request, message)
             return redirect("portal:password-reset")
     else:
         form = PasswordResetRequestForm()
