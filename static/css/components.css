@@ -237,31 +237,18 @@
   z-index: 1;
 }
 
-.hero-accent-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.hero-kicker {
+  background-color: var(--mrcode-light-blue);
+  border: 1px solid #D4E4F4;
 }
 
-.hero-accent-bar span {
-  display: inline-block;
-  height: 5px;
-  border-radius: 999px;
-}
-
-.hero-accent-bar .bar-blue {
-  width: 36px;
-  background-color: var(--mrcode-blue);
-}
-
-.hero-accent-bar .bar-green {
-  width: 18px;
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
   background-color: var(--mrcode-green);
-}
-
-.hero-accent-bar .bar-red {
-  width: 12px;
-  background-color: var(--mrcode-red);
+  display: inline-block;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
 }
 
 .hero-tech-stage {
@@ -275,39 +262,17 @@
   overflow: hidden;
 }
 
-.tech-motion-word {
+.tech-decode-word {
   display: inline-block;
-  position: relative;
-  background: linear-gradient(95deg, var(--mrcode-blue) 0%, #0EA5E9 45%, var(--mrcode-green-dark) 82%, var(--mrcode-red) 100%);
+  background: linear-gradient(100deg, var(--mrcode-navy) 0%, var(--mrcode-blue) 58%, var(--mrcode-green-dark) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  transition: filter 0.2s ease, opacity 0.2s ease;
 }
 
-.tech-motion-word.is-exiting {
-  opacity: 0;
-  transform: translateY(-14px);
-  filter: blur(4px);
-}
-
-.tech-motion-word.is-entering {
-  animation: mrcodeTechReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes mrcodeTechReveal {
-  0% {
-    opacity: 0;
-    transform: translateY(18px) scale(0.98);
-    clip-path: inset(0 100% 0 0);
-    filter: blur(3px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    clip-path: inset(0 0 0 0);
-    filter: blur(0);
-  }
+.tech-decode-word.is-decoding {
+  filter: drop-shadow(0 0 10px rgba(36, 118, 184, 0.18));
 }
 
 .character-stage {
@@ -319,26 +284,70 @@
   max-height: 520px;
   width: 100%;
   object-fit: contain;
-  animation: mrCodeFly 3.8s ease-in-out infinite;
-  filter: drop-shadow(0 16px 28px rgba(37, 99, 235, 0.16));
+  transform: translateY(-18px);
+  filter: drop-shadow(0 14px 26px rgba(16, 43, 80, 0.14));
+  animation: mrcodeFly 5.5s ease-in-out infinite;
   will-change: transform;
 }
 
-@keyframes mrCodeFly {
+@keyframes mrcodeFly {
   0%, 100% {
-    transform: translateY(-22px) translateX(0px) rotate(-1deg);
+    transform: translateY(-22px) rotate(-0.8deg);
   }
   50% {
-    transform: translateY(-38px) translateX(6px) rotate(1.5deg);
+    transform: translateY(-8px) rotate(0.8deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .character-img {
     animation: none;
-    transform: translateY(-18px);
   }
-  .tech-motion-word.is-entering {
+}
+
+/* Minimalist Smooth Auth Pages (Matching Landing Aesthetic) */
+.auth-shell {
+  min-height: calc(100vh - 60px);
+  background-color: #FFFFFF;
+}
+
+.auth-card {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--mrcode-border);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(16, 43, 80, 0.08);
+  animation: authSmoothIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-brand-mark {
+  background: linear-gradient(135deg, var(--mrcode-blue), var(--mrcode-green));
+}
+
+.auth-submit-btn {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+}
+
+.auth-submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(16, 43, 80, 0.16);
+}
+
+@keyframes authSmoothIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card {
     animation: none;
   }
 }
@@ -393,10 +402,6 @@
 
 .step-badge-green {
   background-color: var(--mrcode-green-dark);
-}
-
-.step-badge-red {
-  background-color: var(--mrcode-red);
 }
 
 .profession-icon-box.is-green {

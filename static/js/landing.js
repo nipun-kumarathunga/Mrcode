@@ -1,4 +1,4 @@
-/* Mr.CODE Portal — Landing Hero Tech Motion & Low-Opacity Tech Network */
+/* Mr.CODE Portal — Landing Hero Tech-Decode Effect & Low-Opacity Tech Network */
 
 (function () {
   "use strict";
@@ -7,7 +7,7 @@
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  function initTechPhraseMotion() {
+  function initTechDecodeEffect() {
     const target = document.getElementById("heroTechWord");
     if (!target) {
       return;
@@ -27,25 +27,54 @@
       return;
     }
 
+    // Geometric/code glyphs only (no binary 0/1)
+    const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ/<>_+*#";
     let phraseIndex = 0;
 
-    function cycleNext() {
-      target.classList.remove("is-entering");
-      target.classList.add("is-exiting");
+    function scrambleTo(nextPhrase) {
+      const length = nextPhrase.length;
+      let frame = 0;
+      const totalFrames = Math.max(18, Math.min(28, length + 8));
 
-      window.setTimeout(() => {
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        target.textContent = phrases[phraseIndex];
-        target.classList.remove("is-exiting");
-        // Force reflow to restart CSS reveal cleanly
-        void target.offsetWidth;
-        target.classList.add("is-entering");
+      target.classList.add("is-decoding");
 
-        window.setTimeout(cycleNext, 2500);
-      }, 300);
+      function step() {
+        frame += 1;
+        const progress = frame / totalFrames;
+        const lockedCount = Math.floor(progress * length);
+
+        let output = "";
+        for (let i = 0; i < length; i += 1) {
+          const ch = nextPhrase[i];
+          if (ch === " ") {
+            output += " ";
+          } else if (i < lockedCount) {
+            output += ch;
+          } else {
+            output += glyphs[Math.floor(Math.random() * glyphs.length)];
+          }
+        }
+        target.textContent = output;
+
+        if (frame < totalFrames) {
+          window.requestAnimationFrame(step);
+        } else {
+          target.textContent = nextPhrase;
+          target.classList.remove("is-decoding");
+          window.setTimeout(() => {
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            scrambleTo(phrases[phraseIndex]);
+          }, 2300);
+        }
+      }
+
+      window.requestAnimationFrame(step);
     }
 
-    window.setTimeout(cycleNext, 2100);
+    window.setTimeout(() => {
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      scrambleTo(phrases[phraseIndex]);
+    }, 1800);
   }
 
   function initTechNetworkCanvas() {
@@ -76,30 +105,14 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const count = Math.max(18, Math.min(42, Math.floor((width * height) / 24000)));
-      nodes = Array.from({ length: count }, (_, idx) => {
-        const mod = idx % 6;
-        const colorType = mod === 0 ? "red" : mod % 2 === 0 ? "green" : "blue";
-        return {
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          r: Math.random() * 2 + 1.5,
-          colorType,
-        };
-      });
-    }
-
-    function strokeColorFor(type, alpha) {
-      if (type === "green") return `rgba(16, 185, 129, ${alpha})`;
-      if (type === "red") return `rgba(225, 29, 72, ${alpha})`;
-      return `rgba(37, 99, 235, ${alpha})`;
-    }
-
-    function fillColorFor(type, alpha) {
-      if (type === "green") return `rgba(16, 185, 129, ${alpha})`;
-      if (type === "red") return `rgba(225, 29, 72, ${alpha})`;
-      return `rgba(37, 99, 235, ${alpha})`;
+      nodes = Array.from({ length: count }, (_, idx) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 2 + 1.5,
+        isGreen: idx % 3 === 0,
+      }));
     }
 
     function drawFrame() {
@@ -121,8 +134,11 @@
           const dy = a.y - b.y;
           const dist = Math.hypot(dx, dy);
           if (dist < maxDist) {
-            const alpha = ((1 - dist / maxDist) * 0.16).toFixed(3);
-            ctx.strokeStyle = strokeColorFor(a.colorType, alpha);
+            const alpha = (1 - dist / maxDist) * 0.16;
+            ctx.strokeStyle =
+              a.isGreen || b.isGreen
+                ? `rgba(16, 185, 129, ${alpha.toFixed(3)})`
+                : `rgba(36, 118, 184, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -134,13 +150,17 @@
 
       for (let i = 0; i < nodes.length; i += 1) {
         const n = nodes[i];
-        ctx.fillStyle = fillColorFor(n.colorType, "0.28");
+        ctx.fillStyle = n.isGreen
+          ? "rgba(16, 185, 129, 0.28)"
+          : "rgba(36, 118, 184, 0.25)";
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();
 
         if (i % 5 === 0) {
-          ctx.strokeStyle = strokeColorFor(n.colorType, "0.18");
+          ctx.strokeStyle = n.isGreen
+            ? "rgba(16, 185, 129, 0.18)"
+            : "rgba(36, 118, 184, 0.18)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.r + 4, 0, Math.PI * 2);
@@ -166,7 +186,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    initTechPhraseMotion();
+    initTechDecodeEffect();
     initTechNetworkCanvas();
   });
 })();

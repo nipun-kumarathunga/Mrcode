@@ -1,15 +1,13 @@
 /* Mr.CODE Portal — Design System & Base Styles */
 
 :root {
-  --mrcode-navy: #1D4ED8;
-  --mrcode-navy-hover: #1E40AF;
-  --mrcode-blue: #2563EB;
-  --mrcode-light-blue: #EFF6FF;
+  --mrcode-navy: #102B50;
+  --mrcode-navy-hover: #0B1F3A;
+  --mrcode-blue: #2476B8;
+  --mrcode-light-blue: #EAF3FB;
   --mrcode-green: #10B981;
   --mrcode-green-dark: #059669;
   --mrcode-green-soft: #E6F7F1;
-  --mrcode-red: #E11D48;
-  --mrcode-red-soft: #FFE4E6;
   --mrcode-bg: #F4F7FA;
   --mrcode-surface: #FFFFFF;
   --mrcode-text: #1D2939;
@@ -113,6 +111,11 @@ body {
   border-color: var(--mrcode-border);
   color: var(--mrcode-text);
   border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .form-control:focus,
