@@ -1,0 +1,15 @@
+{% load socialaccount %}
+{% if google_oauth_configured %}
+  <form method="post" action="{% provider_login_url 'google' %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-outline-navy w-100 d-flex align-items-center justify-content-center gap-2">
+      <i class="bi bi-google"></i>
+      <span>Continue with Google</span>
+    </button>
+  </form>
+{% else %}
+  <button type="button" class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-2" disabled>
+    <i class="bi bi-google"></i>
+    <span>Continue with Google (Configure OAuth keys in .env)</span>
+  </button>
+{% endif %}

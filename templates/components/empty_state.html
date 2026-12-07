@@ -1,0 +1,12 @@
+<div class="surface-card empty-state text-center p-5">
+  <div class="empty-state-icon mx-auto mb-3">
+    <i class="bi {{ icon|default:'bi-inbox' }}"></i>
+  </div>
+  <h3 class="h5 fw-semibold mb-2">{{ title|default:"No updates found" }}</h3>
+  <p class="text-secondary small mb-3 mx-auto" style="max-width: 440px;">
+    {{ message|default:"No published technology updates match your current filters." }}
+  </p>
+  {% if reset_url %}
+    <a href="{{ reset_url }}" class="btn btn-sm btn-outline-navy">{{ reset_label|default:"Clear Filters" }}</a>
+  {% endif %}
+</div>

@@ -1,0 +1,62 @@
+<article class="surface-card update-card p-4 h-100 d-flex flex-column">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <span class="badge badge-category">{{ update.category }}</span>
+      <span class="text-secondary small">
+        <i class="bi bi-building me-1"></i>{{ update.source_name }}
+      </span>
+      <span class="text-secondary small">· {{ update.published_date|date:"M d, Y" }}</span>
+    </div>
+
+    <form
+      method="post"
+      action="{% url 'portal:update-react' update.pk %}"
+      class="js-reaction-form"
+      data-update-id="{{ update.pk }}"
+      data-reacted="{{ update.user_has_reacted|yesno:'true,false' }}"
+    >
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button
+        type="submit"
+        class="btn btn-sm btn-fire {% if update.user_has_reacted %}is-reacted{% endif %}"
+        aria-pressed="{{ update.user_has_reacted|yesno:'true,false' }}"
+      >
+        <i class="bi bi-fire me-1"></i>
+        <span class="js-fire-count">{{ update.fire_count }}</span>
+      </button>
+    </form>
+  </div>
+
+  <h3 class="h5 fw-semibold mb-2">
+    <a href="{% url 'portal:update-detail' update.pk %}" class="update-title-link text-decoration-none">
+      {{ update.title }}
+    </a>
+  </h3>
+
+  <p class="text-secondary small mb-3">{{ update.short_summary }}</p>
+
+  {% if explanation %}
+    <div class="explanation-callout p-3 mb-3">
+      <div class="small fw-semibold text-navy mb-1">
+        <i class="bi bi-stars text-primary-blue me-1"></i>
+        For {{ profession.name }}{% if explanation.explanation_title %}: {{ explanation.explanation_title }}{% endif %}
+      </div>
+      <p class="small text-body mb-0">{{ explanation.explanation_content|truncatewords:32 }}</p>
+    </div>
+  {% else %}
+    <div class="explanation-unavailable p-3 mb-3 small text-secondary">
+      <i class="bi bi-info-circle me-1"></i>
+      No profession-specific explanation for <strong>{{ profession.name|default:"your profession" }}</strong> yet. General summary is shown.
+    </div>
+  {% endif %}
+
+  <div class="mt-auto pt-2 d-flex flex-wrap justify-content-between align-items-center gap-2 border-top">
+    <a href="{% url 'portal:update-detail' update.pk %}" class="btn btn-sm btn-primary-navy">
+      Read More <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+    <a href="{{ update.original_source_url }}" target="_blank" rel="noopener noreferrer" class="small link-accent text-decoration-none">
+      Original Source <i class="bi bi-box-arrow-up-right ms-1"></i>
+    </a>
+  </div>
+</article>

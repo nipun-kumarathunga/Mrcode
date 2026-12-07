@@ -1,0 +1,25 @@
+<footer class="mrcode-footer mt-auto">
+  <div class="container py-4">
+    <div class="row align-items-center gy-2">
+      <div class="col-md-7">
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <span class="fw-semibold text-navy">Mr.CODE Portal</span>
+          <span class="text-secondary small">·</span>
+          <span class="text-secondary small">Stay Updated. Understand Technology. Grow Your Competency.</span>
+        </div>
+        <p class="small text-secondary mb-0">
+          BISSS 2027 Student Symposium · University of Sri Jayewardenepura
+        </p>
+      </div>
+      <div class="col-md-5 text-md-end small text-secondary">
+        {% if user.is_authenticated and user.is_email_verified %}
+          <a href="{% url 'portal:dashboard' %}" class="footer-link me-3">Dashboard</a>
+          <a href="{% url 'portal:profile' %}" class="footer-link">Profile</a>
+        {% else %}
+          <a href="{% url 'portal:login' %}" class="footer-link me-3">Sign In</a>
+          <a href="{% url 'portal:register' %}" class="footer-link">Get Started</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</footer>

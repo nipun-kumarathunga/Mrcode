@@ -1,0 +1,35 @@
+/* Mr.CODE Portal — Responsive Breakpoints */
+
+@media (max-width: 991.98px) {
+  .navbar-mrcode .navbar-collapse {
+    padding-top: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 0.5rem;
+  }
+
+  .mrcode-sidebar {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .update-card {
+    padding: 1.15rem !important;
+  }
+
+  .display-5 {
+    font-size: 1.85rem;
+  }
+
+  .pagination .page-link {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .btn-mobile-full {
+    width: 100%;
+  }
+}

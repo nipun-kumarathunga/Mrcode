@@ -1,0 +1,208 @@
+/* Mr.CODE Portal — Reusable Component Styles */
+
+/* Navbar */
+.navbar-mrcode {
+  background-color: var(--mrcode-navy);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.navbar-mrcode .navbar-brand {
+  color: #FFFFFF;
+  font-size: 1.15rem;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--mrcode-blue);
+  color: #FFFFFF;
+  font-size: 0.95rem;
+}
+
+.navbar-mrcode .nav-link {
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 500;
+  font-size: 0.94rem;
+  border-radius: 6px;
+  padding: 0.45rem 0.75rem;
+}
+
+.navbar-mrcode .nav-link:hover,
+.navbar-mrcode .nav-link.active {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-nav-cta {
+  background-color: var(--mrcode-blue);
+  border-color: var(--mrcode-blue);
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.btn-nav-cta:hover {
+  background-color: #1D639C;
+  color: #FFFFFF;
+}
+
+.btn-nav-logout {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  background: transparent;
+}
+
+.btn-nav-logout:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.nav-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.nav-avatar-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--mrcode-blue);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Sidebar */
+.sidebar-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mrcode-text-secondary);
+}
+
+.sidebar-categories .list-group-item {
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--mrcode-text);
+}
+
+.sidebar-categories .list-group-item.active {
+  background-color: var(--mrcode-light-blue);
+  color: var(--mrcode-navy);
+  font-weight: 600;
+}
+
+/* Badges */
+.badge-profession {
+  background-color: var(--mrcode-light-blue);
+  color: var(--mrcode-navy);
+  border: 1px solid #CFE3F5;
+  font-weight: 600;
+}
+
+.badge-category {
+  background-color: var(--mrcode-light-blue);
+  color: var(--mrcode-blue);
+  font-weight: 600;
+}
+
+/* Update Cards & Featured Update */
+.update-card {
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.update-card:hover {
+  border-color: #CBD7E6;
+  box-shadow: var(--mrcode-shadow-hover);
+}
+
+.update-title-link {
+  color: var(--mrcode-navy);
+}
+
+.update-title-link:hover {
+  color: var(--mrcode-blue);
+}
+
+.featured-update-card {
+  border-left: 4px solid var(--mrcode-navy);
+}
+
+/* Explanation Callouts */
+.explanation-callout {
+  background-color: var(--mrcode-light-blue);
+  border-left: 4px solid var(--mrcode-blue);
+  border-radius: 8px;
+}
+
+.explanation-unavailable {
+  background-color: var(--mrcode-bg);
+  border: 1px dashed var(--mrcode-border);
+  border-radius: 8px;
+}
+
+/* Fire Reaction Button */
+.btn-fire {
+  background-color: #FFFFFF;
+  border: 1px solid var(--mrcode-border);
+  color: var(--mrcode-text-secondary);
+  font-weight: 500;
+  border-radius: 8px;
+}
+
+.btn-fire:hover {
+  border-color: var(--mrcode-blue);
+  color: var(--mrcode-navy);
+}
+
+.btn-fire.is-reacted {
+  background-color: #FFF4E5;
+  border-color: #F59E0B;
+  color: #B45309;
+  font-weight: 600;
+}
+
+/* Empty State */
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background-color: var(--mrcode-light-blue);
+  color: var(--mrcode-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* Profile Avatar */
+.avatar-lg {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--mrcode-border);
+}
+
+/* Footer */
+.mrcode-footer {
+  background-color: var(--mrcode-surface);
+  border-top: 1px solid var(--mrcode-border);
+}
+
+.footer-link {
+  color: var(--mrcode-text-secondary);
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: var(--mrcode-navy);
+}

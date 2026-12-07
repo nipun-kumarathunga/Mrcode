@@ -1,0 +1,29 @@
+<aside class="mrcode-sidebar surface-card p-3">
+  <div class="mb-3">
+    <div class="sidebar-label mb-2">Your Profession</div>
+    <span class="badge badge-profession w-100 text-start py-2 px-3">
+      <i class="bi bi-briefcase me-1"></i>
+      {{ profession.name|default:"Not selected" }}
+    </span>
+  </div>
+
+  <div>
+    <div class="sidebar-label mb-2">Categories</div>
+    <div class="list-group list-group-flush sidebar-categories">
+      <a
+        href="{% url 'portal:dashboard' %}"
+        class="list-group-item list-group-item-action {% if not selected_category %}active{% endif %}"
+      >
+        All Categories
+      </a>
+      {% for cat in categories %}
+        <a
+          href="?category={{ cat|urlencode }}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}{% if only_with_explanation %}&only_with_explanation=1{% endif %}"
+          class="list-group-item list-group-item-action {% if selected_category == cat %}active{% endif %}"
+        >
+          {{ cat }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</aside>

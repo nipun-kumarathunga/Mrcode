@@ -1,0 +1,121 @@
+/* Mr.CODE Portal — Design System & Base Styles */
+
+:root {
+  --mrcode-navy: #102B50;
+  --mrcode-navy-hover: #0B1F3A;
+  --mrcode-blue: #2476B8;
+  --mrcode-light-blue: #EAF3FB;
+  --mrcode-bg: #F4F7FA;
+  --mrcode-surface: #FFFFFF;
+  --mrcode-text: #1D2939;
+  --mrcode-text-secondary: #667085;
+  --mrcode-border: #E4EAF0;
+  --mrcode-radius: 10px;
+  --mrcode-shadow: 0 1px 3px rgba(16, 43, 80, 0.06), 0 1px 2px rgba(16, 43, 80, 0.04);
+  --mrcode-shadow-hover: 0 6px 16px rgba(16, 43, 80, 0.08);
+}
+
+html,
+body {
+  background-color: var(--mrcode-bg);
+  color: var(--mrcode-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.mrcode-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mrcode-main {
+  flex: 1 0 auto;
+}
+
+.text-navy {
+  color: var(--mrcode-navy) !important;
+}
+
+.text-primary-blue {
+  color: var(--mrcode-blue) !important;
+}
+
+.text-secondary {
+  color: var(--mrcode-text-secondary) !important;
+}
+
+.link-accent {
+  color: var(--mrcode-blue);
+  font-weight: 500;
+}
+
+.link-accent:hover {
+  color: var(--mrcode-navy);
+}
+
+.surface-card {
+  background-color: var(--mrcode-surface);
+  border: 1px solid var(--mrcode-border);
+  border-radius: var(--mrcode-radius);
+  box-shadow: var(--mrcode-shadow);
+}
+
+.btn-primary-navy {
+  background-color: var(--mrcode-navy);
+  border-color: var(--mrcode-navy);
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.btn-primary-navy:hover,
+.btn-primary-navy:focus-visible {
+  background-color: var(--mrcode-navy-hover);
+  border-color: var(--mrcode-navy-hover);
+  color: #FFFFFF;
+}
+
+.btn-outline-navy {
+  color: var(--mrcode-navy);
+  border-color: var(--mrcode-navy);
+  font-weight: 500;
+}
+
+.btn-outline-navy:hover,
+.btn-outline-navy:focus-visible {
+  background-color: var(--mrcode-navy);
+  border-color: var(--mrcode-navy);
+  color: #FFFFFF;
+}
+
+.btn-accent-blue {
+  background-color: var(--mrcode-blue);
+  border-color: var(--mrcode-blue);
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.btn-accent-blue:hover,
+.btn-accent-blue:focus-visible {
+  background-color: var(--mrcode-navy);
+  border-color: var(--mrcode-navy);
+  color: #FFFFFF;
+}
+
+.form-control,
+.form-select {
+  border-color: var(--mrcode-border);
+  color: var(--mrcode-text);
+  border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--mrcode-blue);
+  box-shadow: 0 0 0 0.2rem rgba(36, 118, 184, 0.15);
+}
+
+.shadow-xs {
+  box-shadow: var(--mrcode-shadow);
+}
