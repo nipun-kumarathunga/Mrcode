@@ -73,7 +73,14 @@ class PortalEndToEndJourneyTests(TestCase):
     def test_landing_and_protected_route_redirects(self):
         landing = self.client.get("/")
         self.assertEqual(landing.status_code, 200)
-        self.assertContains(landing, "Mr.CODE")
+        self.assertContains(landing, "Technology, Explained for Your World.")
+        self.assertContains(
+            landing,
+            "Discover the latest technology updates and understand what they mean for your profession.",
+        )
+        self.assertContains(landing, "What is Mr.CODE?")
+        self.assertContains(landing, "Software Developer")
+        self.assertContains(landing, "University Student")
         self.assertContains(landing, "/auth/register/")
         self.assertContains(landing, "/auth/login/")
 

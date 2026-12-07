@@ -206,3 +206,54 @@
 .footer-link:hover {
   color: var(--mrcode-navy);
 }
+
+/* Landing Page */
+.badge-pill-soft {
+  background-color: var(--mrcode-light-blue);
+  color: var(--mrcode-navy);
+  border: 1px solid #CFE3F5;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.hero-node-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: var(--mrcode-light-blue);
+  color: var(--mrcode-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-lens-item {
+  background-color: var(--mrcode-bg);
+  border: 1px solid var(--mrcode-border);
+  border-radius: 8px;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: var(--mrcode-light-blue);
+  color: var(--mrcode-navy);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.profession-tile {
+  background-color: var(--mrcode-bg);
+  border: 1px solid var(--mrcode-border);
+  border-radius: 8px;
+}
+
+.cta-banner {
+  background-color: var(--mrcode-navy);
+  border-radius: 12px;
+}

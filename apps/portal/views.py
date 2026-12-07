@@ -32,6 +32,7 @@ from apps.explanations.services import (
     get_explanation_for_user,
     get_user_profession,
 )
+from apps.professions.models import Profession
 from apps.reactions.services import toggle_fire_reaction
 from apps.updates.services import (
     get_personalized_updates_queryset,
@@ -75,7 +76,10 @@ def landing_view(request):
     """Public landing page introducing Mr.CODE Portal."""
     if request.user.is_authenticated and request.user.is_email_verified:
         return redirect("portal:dashboard")
-    return render(request, "portal/landing.html")
+    professions = Profession.objects.filter(is_active=True).order_by(
+        "display_order", "name"
+    )
+    return render(request, "landing/home.html", {"professions": professions})
 
 
 def register_view(request):
