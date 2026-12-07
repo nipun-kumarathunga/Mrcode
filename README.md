@@ -1,4 +1,4 @@
-# Mr.CODE Portal — Phase 1 Backend & Temporary Testing Interface
+# Mr.CODE Portal — Full-Stack Django Application
 
 AI-powered personalized technology intelligence platform for the **BISSS 2027 Student Symposium** at the **University of Sri Jayewardenepura**.
 
@@ -16,7 +16,7 @@ Mrcode/
 │   │   ├── local.py            # Local development settings
 │   │   ├── production.py       # Production security & HTTPS settings
 │   │   └── test.py             # Isolated in-memory SQLite settings for fast automated tests
-│   └── urls.py                 # Root routing (API + Admin + Allauth + Temporary Portal)
+│   └── urls.py                 # Root routing (API + Admin + Allauth + Django Templates UI)
 ├── apps/
 │   ├── accounts/               # Custom User, UserProfile, UserInterest, Auth/JWT/Allauth adapters
 │   ├── professions/            # Profession catalog + initial seeding migration & command
@@ -24,13 +24,23 @@ Mrcode/
 │   ├── explanations/           # AIExplanation model & profession-matching helpers
 │   ├── reactions/              # Fire Reaction model, DB uniqueness constraints, reaction APIs
 │   ├── integrations/           # Secure n8n webhook ingestion API
-│   └── portal/                 # Temporary Bootstrap 5 UI (decoupled from REST API)
+│   └── portal/                 # Full-stack Django Templates views, forms, and UI routes
 ├── docs/
 │   ├── api_documentation.md    # Complete REST API contract (for Illahi)
 │   └── n8n_integration.md      # Webhook schema & JSON examples (for Nimesha)
-├── templates/portal/           # Bootstrap 5 light-theme testing templates
-├── static/portal/              # Custom navy/white/light-blue theme stylesheet
-├── tests/                      # Automated test suites (Stages 01–07)
+├── templates/
+│   ├── base.html               # Master Bootstrap 5 + Bootstrap Icons layout
+│   ├── components/             # Navbar, sidebar, footer, update card, empty state, pagination
+│   ├── landing/                # Public landing page
+│   ├── accounts/               # Registration, login, verification, password reset templates
+│   ├── dashboard/              # Personalized feed & featured update dashboard
+│   ├── updates/                # Updates catalog & editorial update detail pages
+│   └── profiles/               # Onboarding, profile overview, and edit/settings pages
+├── static/
+│   ├── css/                    # Design system (style.css, components.css, responsive.css)
+│   ├── js/                     # AJAX Fire reactions, loading states, dashboard filters
+│   └── images/                 # Static image assets
+├── tests/                      # Automated test suites (Backend + Full-Stack Frontend)
 ├── requirements.txt
 └── .env.example
 ```
