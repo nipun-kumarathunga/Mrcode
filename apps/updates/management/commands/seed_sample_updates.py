@@ -62,7 +62,7 @@ SAMPLE_UPDATES = [
                 "title": "Build Zero-Cost AI Capstone Projects",
                 "content": (
                     "Students can experiment with multimodal agents directly on personal laptops "
-                    "for BISSS 2027 prototypes without needing paid cloud GPU credits."
+                    "for university capstone prototypes without needing paid cloud GPU credits."
                 ),
             },
         },
