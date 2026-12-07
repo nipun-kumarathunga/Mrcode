@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}{{ update.title }} — Mr.CODE Portal{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'portal:dashboard' %}" class="btn btn-sm btn-outline-navy">
+      <i class="bi bi-arrow-left me-1"></i>Dashboard
+    </a>
+    <a href="{% url 'portal:update-list' %}" class="btn btn-sm btn-light border">
+      All Updates
+    </a>
+  </div>
+
+  <a href="{{ update.original_source_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary-navy">
+    Visit Original Source <i class="bi bi-box-arrow-up-right ms-1"></i>
+  </a>
+</div>
+
+<article class="surface-card p-4 p-md-5 mb-4">
+  <!-- Meta & Fire Reaction -->
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 pb-3 mb-4 border-bottom">
+    <div>
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <span class="badge badge-category">{{ update.category }}</span>
+        <span class="small text-secondary">
+          <i class="bi bi-building me-1"></i>{{ update.source_name }}
+        </span>
+        <span class="small text-secondary">
+          · Published {{ update.published_date|date:"M d, Y" }}
+        </span>
+      </div>
+      <h1 class="h2 fw-bold text-navy mb-0">{{ update.title }}</h1>
+    </div>
+
+    <form
+      method="post"
+      action="{% url 'portal:update-react' update.pk %}"
+      class="js-reaction-form"
+      data-update-id="{{ update.pk }}"
+      data-reacted="{{ update.user_has_reacted|yesno:'true,false' }}"
+    >
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{% url 'portal:update-detail' update.pk %}">
+      <button
+        type="submit"
+        class="btn btn-fire px-3 py-2 {% if update.user_has_reacted %}is-reacted{% endif %}"
+        aria-pressed="{{ update.user_has_reacted|yesno:'true,false' }}"
+      >
+        <i class="bi bi-fire me-1"></i>
+        Fire (<span class="js-fire-count">{{ update.fire_count }}</span>)
+      </button>
+    </form>
+  </div>
+
+  {% if update.image_url %}
+    <div class="mb-4">
+      <img
+        src="{{ update.image_url }}"
+        alt="{{ update.title }}"
+        class="img-fluid rounded-3 border w-100"
+        style="max-height: 360px; object-fit: cover;"
+        onerror="this.parentElement.style.display='none';"
+      >
+    </div>
+  {% endif %}
+
+  <!-- Section 1: General Technology Summary -->
+  <section class="mb-4" aria-labelledby="generalSummaryHeading">
+    <div class="sidebar-label mb-2" id="generalSummaryHeading">1. General Technology Summary</div>
+    <div class="p-3 rounded-3 bg-light border">
+      <p class="mb-0 text-body">{{ update.short_summary }}</p>
+    </div>
+  </section>
+
+  <!-- Section 2: Personalized Profession-Specific Explanation -->
+  <section class="mb-4" aria-labelledby="personalizedExplanationHeading">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+      <div class="sidebar-label mb-0" id="personalizedExplanationHeading">
+        2. Why This Matters for You
+      </div>
+      {% if profession %}
+        <span class="badge badge-profession">
+          <i class="bi bi-briefcase me-1"></i>{{ profession.name }}
+        </span>
+      {% endif %}
+    </div>
+
+    {% if explanation %}
+      <div class="explanation-callout p-4">
+        {% if explanation.explanation_title %}
+          <h2 class="h5 fw-bold text-navy mb-2">{{ explanation.explanation_title }}</h2>
+        {% endif %}
+        <div class="text-body mb-3">{{ explanation.explanation_content|linebreaks }}</div>
+        <div class="small text-secondary border-top pt-2 d-flex flex-wrap justify-content-between gap-2">
+          <span>
+            <i class="bi bi-clock me-1"></i>Generated {{ explanation.generated_date|date:"M d, Y" }}
+          </span>
+          {% if explanation.ai_model_provider %}
+            <span>Model: {{ explanation.ai_model_provider }}</span>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <div class="explanation-unavailable p-4">
+        <div class="fw-semibold text-navy mb-1">
+          <i class="bi bi-info-circle text-primary-blue me-1"></i>
+          Personalized explanation not available yet
+        </div>
+        <p class="small text-secondary mb-0">
+          {% if profession %}
+            An AI-generated explanation tailored to <strong>{{ profession.name }}</strong> is not available for this update yet. You can review the general summary above or read the original source below.
+          {% else %}
+            Select your profession in your profile to see explanations tailored to your role.
+          {% endif %}
+        </p>
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- Original Update Content -->
+  <section class="mb-4" aria-labelledby="originalContentHeading">
+    <div class="sidebar-label mb-2" id="originalContentHeading">Original Update Details</div>
+    <div class="text-body">{{ update.original_content|linebreaks }}</div>
+  </section>
+
+  <!-- Source Footer -->
+  <div class="border-top pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div class="small text-secondary">
+      Source: <strong class="text-navy">{{ update.source_name }}</strong>
+    </div>
+    <a href="{{ update.original_source_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-navy btn-sm">
+      Read Original Article <i class="bi bi-box-arrow-up-right ms-1"></i>
+    </a>
+  </div>
+</article>
+{% endblock %}

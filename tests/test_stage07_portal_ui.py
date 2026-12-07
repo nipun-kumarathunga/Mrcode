@@ -186,28 +186,52 @@ class PortalEndToEndJourneyTests(TestCase):
         self.assertContains(updates_list, "All Technology Updates")
         self.assertContains(updates_list, "AI Testing Agents in Django")
 
-        # 8. Update detail page and Fire reaction toggle
+        # 8. Update detail page and Fire reaction toggle (form + AJAX API)
         detail_url = f"/updates/{self.explained_update.id}/"
         detail = self.client.get(detail_url)
         self.assertEqual(detail.status_code, 200)
+        self.assertContains(detail, "1. General Technology Summary")
+        self.assertContains(detail, "2. Why This Matters for You")
         self.assertContains(detail, "Full technical writeup on automated CI verification.")
         self.assertContains(detail, "Developer Testing Workflow")
         self.assertContains(detail, "https://example.com/django-ai-testing")
-        self.assertContains(detail, "Fire (0)")
+        self.assertContains(detail, '<span class="js-fire-count">0</span>')
+
+        # Missing profession explanation shows notice without leaking another profession's
+        missing_detail = self.client.get(f"/updates/{self.other_only_update.id}/")
+        self.assertEqual(missing_detail.status_code, 200)
+        self.assertContains(missing_detail, "Personalized explanation not available yet")
+        self.assertNotContains(missing_detail, "Clinicians gain faster lab record access")
 
         react_on = self.client.post(
             f"/updates/{self.explained_update.id}/react/",
             {"next": detail_url},
         )
         self.assertRedirects(react_on, detail_url)
-        self.assertContains(self.client.get(detail_url), "Fire (1)")
+        self.assertContains(
+            self.client.get(detail_url), '<span class="js-fire-count">1</span>'
+        )
+
+        # AJAX DELETE via session-authenticated API endpoint
+        ajax_off = self.client.delete(f"/api/updates/{self.explained_update.id}/react/")
+        self.assertEqual(ajax_off.status_code, 200)
+        self.assertEqual(ajax_off.json()["fire_count"], 0)
+        self.assertFalse(ajax_off.json()["user_has_reacted"])
+
+        # AJAX POST via session-authenticated API endpoint and toggle off
+        ajax_on = self.client.post(f"/api/updates/{self.explained_update.id}/react/")
+        self.assertEqual(ajax_on.status_code, 201)
+        self.assertEqual(ajax_on.json()["fire_count"], 1)
+        self.assertTrue(ajax_on.json()["user_has_reacted"])
 
         react_off = self.client.post(
             f"/updates/{self.explained_update.id}/react/",
             {"next": detail_url},
         )
         self.assertRedirects(react_off, detail_url)
-        self.assertContains(self.client.get(detail_url), "Fire (0)")
+        self.assertContains(
+            self.client.get(detail_url), '<span class="js-fire-count">0</span>'
+        )
 
         # Draft update returns 404
         self.assertEqual(self.client.get(f"/updates/{self.draft_update.id}/").status_code, 404)

@@ -455,12 +455,15 @@ def update_list_view(request):
 @verified_login_required
 def update_detail_view(request, pk: int):
     """Display original technology update, general AI summary, and profession explanation."""
+    if needs_profile_completion(request.user):
+        return redirect("portal:profile-complete")
+
     update = get_published_update_detail(update_id=pk, user=request.user)
     profession = get_user_profession(request.user)
     explanation = get_explanation_for_user(update, request.user)
     return render(
         request,
-        "portal/update_detail.html",
+        "updates/update_detail.html",
         {
             "update": update,
             "profession": profession,
