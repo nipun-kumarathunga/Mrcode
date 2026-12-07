@@ -185,8 +185,88 @@
     });
   }
 
+  function initAuthModals() {
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) {
+        return;
+      }
+      modal.hidden = false;
+      window.requestAnimationFrame(() => {
+        modal.classList.add("is-open");
+      });
+      document.body.style.overflow = "hidden";
+      const firstInput = modal.querySelector("input:not([type='hidden'])");
+      if (firstInput) {
+        window.setTimeout(() => firstInput.focus(), 140);
+      }
+    }
+
+    function closeModal(modal) {
+      if (!modal) {
+        return;
+      }
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+      window.setTimeout(() => {
+        if (!modal.classList.contains("is-open")) {
+          modal.hidden = true;
+        }
+      }, 220);
+    }
+
+    document.querySelectorAll("[data-auth-modal-open]").forEach((trigger) => {
+      trigger.addEventListener("click", (event) => {
+        const modalId = trigger.dataset.authModalOpen;
+        if (document.getElementById(modalId)) {
+          event.preventDefault();
+          openModal(modalId);
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-auth-modal-close]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closeModal(document.getElementById(btn.dataset.authModalClose));
+      });
+    });
+
+    document.querySelectorAll("[data-auth-modal-switch]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const targetId = link.dataset.authModalSwitch;
+        const currentModal = link.closest(".auth-modal-overlay");
+        if (document.getElementById(targetId)) {
+          event.preventDefault();
+          if (currentModal) {
+            currentModal.classList.remove("is-open");
+            currentModal.hidden = true;
+          }
+          openModal(targetId);
+        }
+      });
+    });
+
+    document.querySelectorAll(".auth-modal-overlay[id]").forEach((overlay) => {
+      overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) {
+          closeModal(overlay);
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        const active = document.querySelector(".auth-modal-overlay[id].is-open");
+        if (active) {
+          closeModal(active);
+        }
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTechDecodeEffect();
     initTechNetworkCanvas();
+    initAuthModals();
   });
 })();
