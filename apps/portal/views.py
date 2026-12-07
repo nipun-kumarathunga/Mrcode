@@ -116,7 +116,7 @@ def register_view(request):
 
     return render(
         request,
-        "portal/auth/register.html",
+        "accounts/register.html",
         {
             "form": form,
             "google_oauth_configured": _is_google_oauth_configured(),
@@ -161,6 +161,10 @@ def login_view(request):
                     user,
                     backend="apps.accounts.backends.UsernameOrEmailBackend",
                 )
+                if form.cleaned_data.get("remember_me"):
+                    request.session.set_expiry(settings.SESSION_COOKIE_AGE)
+                else:
+                    request.session.set_expiry(0)
                 if needs_profile_completion(user):
                     return redirect("portal:profile-complete")
                 return redirect(_safe_next_url(request, "/dashboard/"))
@@ -169,7 +173,7 @@ def login_view(request):
 
     return render(
         request,
-        "portal/auth/login.html",
+        "accounts/login.html",
         {
             "form": form,
             "google_oauth_configured": _is_google_oauth_configured(),
@@ -211,7 +215,7 @@ def verification_pending_view(request):
 
     return render(
         request,
-        "portal/auth/verification_pending.html",
+        "accounts/verify_email.html",
         {"form": form, "pending_email": initial_email},
     )
 
@@ -223,7 +227,7 @@ def verify_email_result_view(request, uidb64: str, token: str):
         request.session.pop("pending_verification_email", None)
     return render(
         request,
-        "portal/auth/verification_result.html",
+        "accounts/verification_result.html",
         {
             "success": success,
             "result_message": message,
@@ -252,7 +256,7 @@ def password_reset_request_view(request):
             return redirect("portal:password-reset")
     else:
         form = PasswordResetRequestForm()
-    return render(request, "portal/auth/password_reset_request.html", {"form": form})
+    return render(request, "accounts/forgot_password.html", {"form": form})
 
 
 def password_reset_confirm_view(request, uidb64: str, token: str):
@@ -271,17 +275,21 @@ def password_reset_confirm_view(request, uidb64: str, token: str):
                     form.add_error("new_password", msg)
             else:
                 if success:
-                    messages.success(request, message)
-                    return redirect("portal:login")
+                    return redirect("portal:password-reset-done")
                 messages.error(request, message)
     else:
         form = PortalPasswordResetConfirmForm()
 
     return render(
         request,
-        "portal/auth/password_reset_confirm.html",
+        "accounts/reset_password.html",
         {"form": form, "uidb64": uidb64, "token": token},
     )
+
+
+def password_reset_done_view(request):
+    """Dedicated password reset success page."""
+    return render(request, "accounts/reset_password_done.html")
 
 
 @verified_login_required

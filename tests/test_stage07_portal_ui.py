@@ -85,7 +85,20 @@ class PortalEndToEndJourneyTests(TestCase):
             self.assertIn("/auth/login/", resp["Location"])
 
     def test_full_registration_verification_onboarding_dashboard_detail_and_reaction_journey(self):
-        # 1. Register without selecting profession initially
+        # 1. Registration requires terms acknowledgement
+        missing_terms = self.client.post(
+            "/auth/register/",
+            {
+                "username": "portal_user",
+                "email": "portaluser@example.com",
+                "password": "StrongPortalPass!2027",
+                "confirm_password": "StrongPortalPass!2027",
+            },
+        )
+        self.assertEqual(missing_terms.status_code, 200)
+        self.assertContains(missing_terms, "Please acknowledge the terms to register.")
+
+        # Register with terms acknowledged
         reg_resp = self.client.post(
             "/auth/register/",
             {
@@ -93,6 +106,7 @@ class PortalEndToEndJourneyTests(TestCase):
                 "email": "portaluser@example.com",
                 "password": "StrongPortalPass!2027",
                 "confirm_password": "StrongPortalPass!2027",
+                "accept_terms": "on",
             },
         )
         self.assertRedirects(reg_resp, "/auth/verification-pending/")
@@ -241,13 +255,18 @@ class PortalEndToEndJourneyTests(TestCase):
                 "confirm_password": "RecoveredPass!2027",
             },
         )
-        self.assertRedirects(confirm_post, "/auth/login/")
+        self.assertRedirects(confirm_post, "/auth/password-reset/done/")
+        done_page = self.client.get("/auth/password-reset/done/")
+        self.assertEqual(done_page.status_code, 200)
+        self.assertContains(done_page, "Password Reset Successful")
 
         login_ok = self.client.post(
             "/auth/login/",
             {
                 "identifier": "reset_portal_user",
                 "password": "RecoveredPass!2027",
+                "remember_me": "on",
             },
         )
         self.assertRedirects(login_ok, "/dashboard/")
+        self.assertFalse(self.client.session.get_expire_at_browser_close())

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Your Email — Mr.CODE Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-3">
+  <div class="col-md-8 col-lg-6">
+    <div class="surface-card p-4 p-md-5">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <span class="profession-icon-box" style="width: 44px; height: 44px; font-size: 1.25rem;">
+          <i class="bi bi-envelope-check"></i>
+        </span>
+        <div>
+          <h1 class="h4 fw-bold text-navy mb-0">Verify Your Email Address</h1>
+          <span class="small text-secondary">Email verification is required before signing in</span>
+        </div>
+      </div>
+
+      <p class="text-secondary mb-4">
+        We sent a verification link to your inbox{% if pending_email %} (<strong>{{ pending_email }}</strong>){% endif %}.
+        Click the link in that email to activate access to your personalized technology intelligence dashboard.
+      </p>
+
+      <div class="border-top pt-3">
+        <h2 class="h6 fw-semibold text-navy mb-2">Didn't receive the email?</h2>
+        <form method="post" data-loading="true" novalidate>
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="{{ form.email.id_for_label }}" class="form-label small fw-medium">{{ form.email.label }}</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+              <div class="text-danger small mt-1">{{ form.email.errors|striptags }}</div>
+            {% endif %}
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-primary-navy" data-loading-text="Sending...">
+              Resend Verification Email
+            </button>
+            <a href="{% url 'portal:login' %}" class="btn btn-outline-navy">Back to Sign In</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -36,6 +36,12 @@ class PortalRegisterForm(forms.Form):
     confirm_password = forms.CharField(
         widget=forms.PasswordInput(attrs={"class": "form-control"}),
     )
+    accept_terms = forms.BooleanField(
+        label="I acknowledge the Mr.CODE Portal privacy and usage terms.",
+        required=True,
+        error_messages={"required": "Please acknowledge the terms to register."},
+        widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
+    )
 
     def clean_username(self) -> str:
         clean = self.cleaned_data["username"].strip()
@@ -77,6 +83,11 @@ class PortalLoginForm(forms.Form):
     )
     password = forms.CharField(
         widget=forms.PasswordInput(attrs={"class": "form-control"}),
+    )
+    remember_me = forms.BooleanField(
+        label="Remember me on this device",
+        required=False,
+        widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
     )
 
 
