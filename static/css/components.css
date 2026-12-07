@@ -207,7 +207,191 @@
   color: var(--mrcode-navy);
 }
 
-/* Landing Page */
+/* Landing Page v2 (Character + Typing + Low-Opacity Tech Effect) */
+.landing-hero-v2 {
+  background-color: #FFFFFF;
+}
+
+.min-vh-hero {
+  min-height: calc(100vh - 76px);
+}
+
+.tech-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tech-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(36, 118, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 72% 45%, rgba(0, 0, 0, 0.85), transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-kicker {
+  background-color: var(--mrcode-light-blue);
+  border: 1px solid #D4E4F4;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--mrcode-green);
+  display: inline-block;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+.hero-stacked-title {
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.hero-brand-line {
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+}
+
+.hero-typing-line {
+  font-size: clamp(2.85rem, 6vw, 4.75rem);
+  font-weight: 800;
+  min-height: 1.12em;
+}
+
+.typing-word {
+  background: linear-gradient(100deg, var(--mrcode-navy) 0%, var(--mrcode-blue) 60%, var(--mrcode-green-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.typing-cursor {
+  color: var(--mrcode-green);
+  font-weight: 400;
+  margin-left: 2px;
+  animation: mrcodeBlink 0.9s steps(2, start) infinite;
+}
+
+@keyframes mrcodeBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hero-sub-line {
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+}
+
+.flowing-tagline-wrap {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--mrcode-light-blue) 0%, var(--mrcode-green-soft) 50%, var(--mrcode-light-blue) 100%);
+  background-size: 200% 100%;
+  border: 1px solid #CBE4E0;
+  animation: mrcodeFlowBg 6s ease-in-out infinite;
+}
+
+.flowing-tagline {
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: linear-gradient(90deg, var(--mrcode-navy) 0%, var(--mrcode-blue) 45%, var(--mrcode-green-dark) 75%, var(--mrcode-navy) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: mrcodeTextFlow 5s linear infinite;
+}
+
+@keyframes mrcodeFlowBg {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes mrcodeTextFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.character-stage {
+  width: 100%;
+  max-width: 420px;
+}
+
+.character-img {
+  max-height: 520px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(16, 43, 80, 0.12));
+}
+
+.character-placeholder {
+  min-height: 360px;
+  border: 2px dashed #BFD8EE;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--mrcode-light-blue) 100%);
+}
+
+.character-avatar-badge {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--mrcode-blue), var(--mrcode-green));
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.bg-soft-tint {
+  background-color: var(--mrcode-bg);
+}
+
+.text-green-accent {
+  color: var(--mrcode-green-dark) !important;
+}
+
+.badge-green-soft {
+  background-color: var(--mrcode-green-soft);
+  color: var(--mrcode-green-dark);
+  border: 1px solid #BEEAD9;
+  font-weight: 600;
+}
+
+.btn-green-accent {
+  background-color: var(--mrcode-green);
+  border-color: var(--mrcode-green);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.btn-green-accent:hover,
+.btn-green-accent:focus-visible {
+  background-color: var(--mrcode-green-dark);
+  border-color: var(--mrcode-green-dark);
+  color: #FFFFFF;
+}
+
+.step-badge-green {
+  background-color: var(--mrcode-green-dark);
+}
+
+.profession-icon-box.is-green {
+  background-color: var(--mrcode-green-soft);
+  color: var(--mrcode-green-dark);
+}
+
 .landing-hero {
   background-color: var(--mrcode-bg);
 }

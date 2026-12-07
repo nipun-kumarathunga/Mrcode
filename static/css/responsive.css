@@ -11,6 +11,14 @@
   .mrcode-sidebar {
     margin-bottom: 1rem;
   }
+
+  .min-vh-hero {
+    min-height: auto;
+  }
+
+  .character-img {
+    max-height: 360px;
+  }
 }
 
 @media (max-width: 767.98px) {

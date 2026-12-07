@@ -1,78 +1,77 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Mr.CODE Portal — Technology, Explained for Your World{% endblock %}
 
 {% block main_class %}p-0{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="landing-hero py-5">
-  <div class="container py-lg-4">
-    <div class="row align-items-center gy-4">
-      <div class="col-lg-6">
-        <span class="badge badge-profession px-3 py-2 mb-3">
-          BISSS 2027 · University of Sri Jayewardenepura
-        </span>
-        <h1 class="display-5 fw-bold text-navy mb-3">
-          Technology, Explained for Your World.
+<!-- Hero Section (Inspired by clean character + stacked typing layout) -->
+<section class="landing-hero-v2 position-relative overflow-hidden">
+  <canvas id="techNetworkCanvas" class="tech-bg-canvas" aria-hidden="true"></canvas>
+  <div class="tech-grid-overlay" aria-hidden="true"></div>
+
+  <div class="container position-relative" style="z-index: 2;">
+    <div class="row align-items-center min-vh-hero gy-4 pt-4 pt-lg-5 pb-4 pb-lg-0">
+      <!-- Left Column: Mr.CODE Character Placement Slot -->
+      <div class="col-lg-5 order-2 order-lg-1 d-flex justify-content-center align-self-lg-end">
+        <div class="character-stage text-center">
+          <img
+            id="mrCodeCharacterImg"
+            src="{% static 'images/mr-code-character.png' %}"
+            alt="Mr.CODE Character"
+            class="character-img img-fluid"
+            onerror="this.style.display='none'; document.getElementById('mrCodeCharFallback').style.display='flex';"
+          >
+          <div id="mrCodeCharFallback" class="character-placeholder p-4 flex-column align-items-center justify-content-center" style="display: none;">
+            <div class="character-avatar-badge mb-3">
+              <i class="bi bi-robot"></i>
+            </div>
+            <div class="fw-bold text-navy mb-1">Mr.CODE Character Slot</div>
+            <p class="small text-secondary mb-2">
+              Place your character PNG at:<br>
+              <code>static/images/mr-code-character.png</code>
+            </p>
+            <span class="badge badge-green-soft">Transparent PNG Recommended</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Stacked Mr.CODE + Typing Effect + Flowing Tagline -->
+      <div class="col-lg-7 order-1 order-lg-2 py-lg-5 ps-lg-5">
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill hero-kicker mb-3">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="small fw-semibold text-navy">Mr.CODE · BISSS 2027 USJP</span>
+        </div>
+
+        <h1 class="hero-stacked-title mb-3">
+          <span class="d-block hero-brand-line text-navy">Mr.CODE</span>
+          <span class="d-block hero-typing-line">
+            <span id="heroTypingWord" class="typing-word">Learn</span><span class="typing-cursor" aria-hidden="true">|</span>
+          </span>
+          <span class="d-block hero-sub-line text-navy">Technology.</span>
         </h1>
-        <p class="lead text-secondary mb-3">
-          Discover the latest technology updates and understand what they mean for your profession.
+
+        <div class="flowing-tagline-wrap mb-3" aria-label="Whole Technology, Here for You">
+          <span class="flowing-tagline">
+            <i class="bi bi-cpu me-2"></i>Whole Technology, Here for You.
+          </span>
+        </div>
+
+        <p class="lead text-secondary mb-4" style="max-width: 560px;">
+          <strong>Technology, Explained for Your World.</strong> Discover the latest technology updates and understand what they mean for your profession.
         </p>
-        <p class="small fw-medium text-primary-blue mb-4">
-          Stay Updated. Understand Technology. Grow Your Competency.
-        </p>
+
         <div class="d-flex flex-wrap gap-2">
           <a href="{% url 'portal:register' %}" class="btn btn-primary-navy btn-lg px-4 btn-mobile-full">
             Get Started <i class="bi bi-arrow-right ms-1"></i>
           </a>
           <a href="{% url 'portal:login' %}" class="btn btn-outline-navy btn-lg px-4 btn-mobile-full">
-            Sign In
+            <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
           </a>
-        </div>
-      </div>
-
-      <div class="col-lg-6">
-        <div class="surface-card landing-visual p-4">
-          <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
-            <span class="small fw-semibold text-navy">
-              <i class="bi bi-lightning-charge-fill text-primary-blue me-1"></i>
-              One Update · Personalized Intelligence
-            </span>
-            <span class="badge badge-category">Live Concept</span>
-          </div>
-
-          <div class="visual-source-box p-3 mb-3">
-            <div class="small text-secondary mb-1">Incoming Technology Update</div>
-            <div class="fw-semibold text-navy">On-Device Multimodal AI Models</div>
-          </div>
-
-          <div class="row g-2">
-            <div class="col-sm-4">
-              <div class="visual-lens-card p-3 h-100">
-                <div class="small fw-semibold text-primary-blue mb-1">
-                  <i class="bi bi-code-slash me-1"></i>Developer
-                </div>
-                <div class="small text-secondary">Local inference APIs &amp; edge runtime patterns.</div>
-              </div>
-            </div>
-            <div class="col-sm-4">
-              <div class="visual-lens-card p-3 h-100">
-                <div class="small fw-semibold text-primary-blue mb-1">
-                  <i class="bi bi-heart-pulse me-1"></i>Healthcare
-                </div>
-                <div class="small text-secondary">On-premise clinical triage &amp; patient privacy.</div>
-              </div>
-            </div>
-            <div class="col-sm-4">
-              <div class="visual-lens-card p-3 h-100">
-                <div class="small fw-semibold text-primary-blue mb-1">
-                  <i class="bi bi-briefcase me-1"></i>Business
-                </div>
-                <div class="small text-secondary">Predictable automation costs &amp; workflows.</div>
-              </div>
-            </div>
-          </div>
+          <a href="#professions" class="btn btn-light border btn-lg px-3 btn-mobile-full">
+            <i class="bi bi-briefcase text-green-accent me-1"></i>Professions
+          </a>
         </div>
       </div>
     </div>
@@ -80,12 +79,12 @@
 </section>
 
 <!-- What is Mr.CODE -->
-<section class="py-5 bg-white border-top border-bottom">
+<section class="py-5 bg-soft-tint border-top border-bottom">
   <div class="container">
     <div class="row justify-content-between align-items-center gy-4">
       <div class="col-lg-5">
         <span class="section-eyebrow">What is Mr.CODE?</span>
-        <h2 class="h3 fw-bold text-navy mt-2 mb-3">
+        <h2 class="h3 fw-bold text-navy mt-2 mb-0">
           Bridging rapid technology change and real-world professions
         </h2>
       </div>
@@ -94,7 +93,7 @@
           Mr.CODE Portal is an AI-powered personalized technology intelligence platform built for the BISSS 2027 Student Symposium at the University of Sri Jayewardenepura.
         </p>
         <p class="text-secondary mb-0">
-          Instead of forcing every reader through identical technical jargon, Mr.CODE pairs verified technology news with concise explanations tailored to your career and domain.
+          Instead of forcing every reader through identical technical jargon, Mr.CODE pairs curated technology news with clear explanations tailored to your career and domain.
         </p>
       </div>
     </div>
@@ -102,11 +101,11 @@
 </section>
 
 <!-- How It Works -->
-<section class="py-5">
+<section class="py-5 bg-white">
   <div class="container">
     <div class="text-center mb-4">
       <span class="section-eyebrow">How It Works</span>
-      <h2 class="h3 fw-bold text-navy mt-2">From raw news to actionable clarity in three steps</h2>
+      <h2 class="h3 fw-bold text-navy mt-2">Learn, understand, and implement in three steps</h2>
     </div>
     <div class="row g-3">
       <div class="col-md-4">
@@ -120,7 +119,7 @@
       </div>
       <div class="col-md-4">
         <div class="surface-card p-4 h-100">
-          <div class="step-badge mb-3">2</div>
+          <div class="step-badge step-badge-green mb-3">2</div>
           <h3 class="h5 fw-semibold text-navy mb-2">Read Tailored Briefings</h3>
           <p class="text-secondary small mb-0">
             Our automation pipeline curates technology updates and generates profession-specific explanations alongside general summaries.
@@ -141,7 +140,7 @@
 </section>
 
 <!-- Personalized Technology Intelligence -->
-<section class="py-5 bg-white border-top border-bottom">
+<section class="py-5 bg-soft-tint border-top border-bottom">
   <div class="container">
     <div class="row align-items-center gy-4">
       <div class="col-lg-6">
@@ -150,12 +149,12 @@
           Context that matches how you actually work
         </h2>
         <p class="text-secondary mb-3">
-          The same breakthrough carries completely different opportunities depending on your role. Mr.CODE keeps the original source and general summary transparent while highlighting why an update matters to you.
+          Stay Updated. Understand Technology. Grow Your Competency. Every update keeps the original source and general summary transparent while highlighting why it matters for you.
         </p>
         <ul class="list-unstyled text-secondary small d-grid gap-2 mb-0">
-          <li><i class="bi bi-check2-circle text-primary-blue me-2"></i>General summary plus clear original source attribution on every article.</li>
-          <li><i class="bi bi-check2-circle text-primary-blue me-2"></i>Dedicated profession-specific explanation section when available.</li>
-          <li><i class="bi bi-check2-circle text-primary-blue me-2"></i>Update your profession or interests anytime as your goals evolve.</li>
+          <li><i class="bi bi-check2-circle text-green-accent me-2"></i>General summary plus clear original source attribution on every article.</li>
+          <li><i class="bi bi-check2-circle text-green-accent me-2"></i>Dedicated profession-specific explanation section when available.</li>
+          <li><i class="bi bi-check2-circle text-green-accent me-2"></i>Update your profession or interests anytime as your goals evolve.</li>
         </ul>
       </div>
       <div class="col-lg-6">
@@ -168,9 +167,9 @@
           </div>
           <div class="d-flex flex-wrap gap-2">
             <span class="badge badge-category px-3 py-2">Artificial Intelligence</span>
-            <span class="badge badge-category px-3 py-2">Cybersecurity</span>
+            <span class="badge badge-green-soft px-3 py-2">Cybersecurity</span>
             <span class="badge badge-category px-3 py-2">Cloud &amp; DevOps</span>
-            <span class="badge badge-category px-3 py-2">Education Tech</span>
+            <span class="badge badge-green-soft px-3 py-2">Education Tech</span>
           </div>
         </div>
       </div>
@@ -179,7 +178,7 @@
 </section>
 
 <!-- Supported Professional Categories -->
-<section class="py-5">
+<section id="professions" class="py-5 bg-white">
   <div class="container">
     <div class="text-center mb-4">
       <span class="section-eyebrow">Supported Professions</span>
@@ -190,7 +189,7 @@
         <div class="col-sm-6 col-lg-4">
           <div class="surface-card p-4 h-100">
             <div class="d-flex align-items-center gap-2 mb-2">
-              <span class="profession-icon-box">
+              <span class="profession-icon-box {% if forloop.counter|divisibleby:2 %}is-green{% endif %}">
                 <i class="bi bi-person-badge"></i>
               </span>
               <h3 class="h6 fw-semibold text-navy mb-0">{{ profession.name }}</h3>
@@ -210,7 +209,7 @@
 </section>
 
 <!-- Final CTA -->
-<section class="py-5 bg-white border-top">
+<section class="py-5 bg-soft-tint border-top">
   <div class="container">
     <div class="landing-cta p-4 p-md-5 text-center">
       <h2 class="h3 fw-bold text-white mb-2">Ready for clearer technology intelligence?</h2>
@@ -218,10 +217,14 @@
         Join Mr.CODE Portal and start exploring technology updates translated for your profession.
       </p>
       <div class="d-flex flex-wrap justify-content-center gap-2">
-        <a href="{% url 'portal:register' %}" class="btn btn-accent-blue btn-lg px-4">Get Started</a>
+        <a href="{% url 'portal:register' %}" class="btn btn-green-accent btn-lg px-4">Get Started</a>
         <a href="{% url 'portal:login' %}" class="btn btn-outline-light btn-lg px-4">Sign In</a>
       </div>
     </div>
   </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/landing.js' %}"></script>
 {% endblock %}
