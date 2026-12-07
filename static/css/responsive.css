@@ -18,6 +18,12 @@
 
   .character-img {
     max-height: 360px;
+    transform: none;
+  }
+
+  .hero-tech-stage {
+    height: auto;
+    min-height: 2.5em;
   }
 }
 

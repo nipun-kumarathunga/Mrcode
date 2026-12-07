@@ -1,4 +1,4 @@
-/* Mr.CODE Portal — Landing Hero Typing & Low-Opacity Tech Network */
+/* Mr.CODE Portal — Landing Hero Tech-Decode Effect & Low-Opacity Tech Network */
 
 (function () {
   "use strict";
@@ -7,58 +7,74 @@
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  function initTypingEffect() {
-    const target = document.getElementById("heroTypingWord");
+  function initTechDecodeEffect() {
+    const target = document.getElementById("heroTechWord");
     if (!target) {
       return;
     }
 
     const rawPhrases = target.dataset.phrases || "";
-    const words = rawPhrases
+    const phrases = rawPhrases
       .split("|")
       .map((s) => s.trim())
       .filter(Boolean);
-    if (!words.length) {
+    if (!phrases.length) {
       return;
     }
 
     if (prefersReducedMotion) {
-      target.textContent = words[0];
+      target.textContent = phrases[0];
       return;
     }
 
-    let wordIndex = 0;
-    let charIndex = words[0].length;
-    let isDeleting = false;
+    // Geometric/code glyphs only (no binary 0/1)
+    const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ/<>_+*#";
+    let phraseIndex = 0;
 
-    function tick() {
-      const currentWord = words[wordIndex];
-      if (isDeleting) {
-        charIndex -= 1;
-        target.textContent = currentWord.slice(0, charIndex);
-        if (charIndex <= 0) {
-          isDeleting = false;
-          wordIndex = (wordIndex + 1) % words.length;
-          window.setTimeout(tick, 260);
-          return;
+    function scrambleTo(nextPhrase) {
+      const length = nextPhrase.length;
+      let frame = 0;
+      const totalFrames = Math.max(18, Math.min(28, length + 8));
+
+      target.classList.add("is-decoding");
+
+      function step() {
+        frame += 1;
+        const progress = frame / totalFrames;
+        const lockedCount = Math.floor(progress * length);
+
+        let output = "";
+        for (let i = 0; i < length; i += 1) {
+          const ch = nextPhrase[i];
+          if (ch === " ") {
+            output += " ";
+          } else if (i < lockedCount) {
+            output += ch;
+          } else {
+            output += glyphs[Math.floor(Math.random() * glyphs.length)];
+          }
         }
-        window.setTimeout(tick, 42);
-      } else {
-        charIndex += 1;
-        target.textContent = currentWord.slice(0, charIndex);
-        if (charIndex >= currentWord.length) {
-          isDeleting = true;
-          window.setTimeout(tick, 1550);
-          return;
+        target.textContent = output;
+
+        if (frame < totalFrames) {
+          window.requestAnimationFrame(step);
+        } else {
+          target.textContent = nextPhrase;
+          target.classList.remove("is-decoding");
+          window.setTimeout(() => {
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            scrambleTo(phrases[phraseIndex]);
+          }, 2300);
         }
-        window.setTimeout(tick, 75);
       }
+
+      window.requestAnimationFrame(step);
     }
 
     window.setTimeout(() => {
-      isDeleting = true;
-      tick();
-    }, 1400);
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      scrambleTo(phrases[phraseIndex]);
+    }, 1800);
   }
 
   function initTechNetworkCanvas() {
@@ -102,7 +118,6 @@
     function drawFrame() {
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle circuit/constellation links (blue & green, low opacity, zero binary)
       const maxDist = 145;
       for (let i = 0; i < nodes.length; i += 1) {
         const a = nodes[i];
@@ -171,7 +186,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    initTypingEffect();
+    initTechDecodeEffect();
     initTechNetworkCanvas();
   });
 })();

@@ -75,7 +75,7 @@ class PortalEndToEndJourneyTests(TestCase):
         self.assertEqual(landing.status_code, 200)
         self.assertContains(landing, "Technology, Explained for Your World.")
         self.assertContains(landing, "Whole Technology, Here for You.")
-        self.assertContains(landing, "heroTypingWord")
+        self.assertContains(landing, "heroTechWord")
         self.assertContains(landing, "techNetworkCanvas")
         self.assertContains(landing, "mr-code-character.png")
         self.assertContains(landing, "/static/js/landing.js")
