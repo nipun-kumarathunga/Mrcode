@@ -5,24 +5,24 @@
 {% block main_class %}p-0{% endblock %}
 
 {% block content %}
+<!-- Hero Section -->
 <section class="landing-hero py-5">
   <div class="container py-lg-4">
     <div class="row align-items-center gy-4">
-      <div class="col-lg-7">
-        <div class="d-inline-flex align-items-center gap-2 badge-pill-soft px-3 py-1 mb-3">
-          <i class="bi bi-stars text-primary-blue"></i>
-          <span>Stay Updated. Understand Technology. Grow Your Competency.</span>
-        </div>
-
+      <div class="col-lg-6">
+        <span class="badge badge-profession px-3 py-2 mb-3">
+          BISSS 2027 · University of Sri Jayewardenepura
+        </span>
         <h1 class="display-5 fw-bold text-navy mb-3">
           Technology, Explained for Your World.
         </h1>
-
-        <p class="lead text-secondary mb-4" style="max-width: 580px;">
+        <p class="lead text-secondary mb-3">
           Discover the latest technology updates and understand what they mean for your profession.
         </p>
-
-        <div class="d-flex flex-wrap gap-3 mb-4">
+        <p class="small fw-medium text-primary-blue mb-4">
+          Stay Updated. Understand Technology. Grow Your Competency.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
           <a href="{% url 'portal:register' %}" class="btn btn-primary-navy btn-lg px-4 btn-mobile-full">
             Get Started <i class="bi bi-arrow-right ms-1"></i>
           </a>
@@ -30,43 +30,47 @@
             Sign In
           </a>
         </div>
-
-        <p class="small text-secondary mb-0">
-          Built for the <strong>BISSS 2027 Student Symposium</strong> · University of Sri Jayewardenepura
-        </p>
       </div>
 
-      <div class="col-lg-5">
-        <div class="surface-card p-4 hero-visual-card">
+      <div class="col-lg-6">
+        <div class="surface-card landing-visual p-4">
           <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
-            <div class="d-flex align-items-center gap-2">
-              <span class="hero-node-icon"><i class="bi bi-broadcast"></i></span>
-              <div>
-                <div class="small fw-semibold text-navy">Incoming Technology Update</div>
-                <div class="text-secondary" style="font-size: 0.78rem;">Single update · Multi-profession intelligence</div>
-              </div>
-            </div>
-            <span class="badge badge-category">AI Curated</span>
+            <span class="small fw-semibold text-navy">
+              <i class="bi bi-lightning-charge-fill text-primary-blue me-1"></i>
+              One Update · Personalized Intelligence
+            </span>
+            <span class="badge badge-category">Live Concept</span>
           </div>
 
-          <div class="hero-lens-stack d-grid gap-2">
-            <div class="hero-lens-item p-3">
-              <div class="small fw-semibold text-navy mb-1">
-                <i class="bi bi-code-slash text-primary-blue me-1"></i> Technical Implementation Lens
+          <div class="visual-source-box p-3 mb-3">
+            <div class="small text-secondary mb-1">Incoming Technology Update</div>
+            <div class="fw-semibold text-navy">On-Device Multimodal AI Models</div>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-sm-4">
+              <div class="visual-lens-card p-3 h-100">
+                <div class="small fw-semibold text-primary-blue mb-1">
+                  <i class="bi bi-code-slash me-1"></i>Developer
+                </div>
+                <div class="small text-secondary">Local inference APIs &amp; edge runtime patterns.</div>
               </div>
-              <div class="small text-secondary">APIs, architecture patterns, and developer tooling opportunities.</div>
             </div>
-            <div class="hero-lens-item p-3">
-              <div class="small fw-semibold text-navy mb-1">
-                <i class="bi bi-heart-pulse text-primary-blue me-1"></i> Clinical &amp; Healthcare Lens
+            <div class="col-sm-4">
+              <div class="visual-lens-card p-3 h-100">
+                <div class="small fw-semibold text-primary-blue mb-1">
+                  <i class="bi bi-heart-pulse me-1"></i>Healthcare
+                </div>
+                <div class="small text-secondary">On-premise clinical triage &amp; patient privacy.</div>
               </div>
-              <div class="small text-secondary">Patient care workflows, diagnostics, and data privacy impacts.</div>
             </div>
-            <div class="hero-lens-item p-3">
-              <div class="small fw-semibold text-navy mb-1">
-                <i class="bi bi-briefcase text-primary-blue me-1"></i> Business &amp; Operations Lens
+            <div class="col-sm-4">
+              <div class="visual-lens-card p-3 h-100">
+                <div class="small fw-semibold text-primary-blue mb-1">
+                  <i class="bi bi-briefcase me-1"></i>Business
+                </div>
+                <div class="small text-secondary">Predictable automation costs &amp; workflows.</div>
               </div>
-              <div class="small text-secondary">Cost optimization, productivity gains, and market opportunities.</div>
             </div>
           </div>
         </div>
@@ -75,87 +79,98 @@
   </div>
 </section>
 
+<!-- What is Mr.CODE -->
 <section class="py-5 bg-white border-top border-bottom">
   <div class="container">
-    <div class="row justify-content-center text-center mb-4">
-      <div class="col-lg-8">
-        <h2 class="h3 fw-bold text-navy mb-2">What is Mr.CODE?</h2>
-        <p class="text-secondary mb-0">
-          Technology moves faster than any single domain can track. Mr.CODE bridges the gap between raw tech news and practical understanding by translating every curated update into clear, profession-specific insights.
+    <div class="row justify-content-between align-items-center gy-4">
+      <div class="col-lg-5">
+        <span class="section-eyebrow">What is Mr.CODE?</span>
+        <h2 class="h3 fw-bold text-navy mt-2 mb-3">
+          Bridging rapid technology change and real-world professions
+        </h2>
+      </div>
+      <div class="col-lg-6">
+        <p class="text-secondary mb-3">
+          Mr.CODE Portal is an AI-powered personalized technology intelligence platform built for the BISSS 2027 Student Symposium at the University of Sri Jayewardenepura.
         </p>
-      </div>
-    </div>
-
-    <div class="row g-4 mt-1">
-      <div class="col-md-4">
-        <div class="surface-card p-4 h-100">
-          <div class="step-badge mb-3">01</div>
-          <h3 class="h5 fw-semibold text-navy mb-2">Collect &amp; Verify Updates</h3>
-          <p class="small text-secondary mb-0">
-            Automated workflows gather verified technology news, extract clean summaries, and link directly to the original source.
-          </p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="surface-card p-4 h-100">
-          <div class="step-badge mb-3">02</div>
-          <h3 class="h5 fw-semibold text-navy mb-2">Tailor by Profession</h3>
-          <p class="small text-secondary mb-0">
-            AI generates dedicated explanations for each profession so you see why an update matters to your work or studies.
-          </p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="surface-card p-4 h-100">
-          <div class="step-badge mb-3">03</div>
-          <h3 class="h5 fw-semibold text-navy mb-2">Personalize Your Feed</h3>
-          <p class="small text-secondary mb-0">
-            Filter by category, search topics, bookmark impact with Fire reactions, and switch professions anytime in your profile.
-          </p>
-        </div>
+        <p class="text-secondary mb-0">
+          Instead of forcing every reader through identical technical jargon, Mr.CODE pairs verified technology news with concise explanations tailored to your career and domain.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- How It Works -->
 <section class="py-5">
   <div class="container">
+    <div class="text-center mb-4">
+      <span class="section-eyebrow">How It Works</span>
+      <h2 class="h3 fw-bold text-navy mt-2">From raw news to actionable clarity in three steps</h2>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="surface-card p-4 h-100">
+          <div class="step-badge mb-3">1</div>
+          <h3 class="h5 fw-semibold text-navy mb-2">Choose Your Profession</h3>
+          <p class="text-secondary small mb-0">
+            Create an account, verify your email, and select your profession and areas of interest during onboarding.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="surface-card p-4 h-100">
+          <div class="step-badge mb-3">2</div>
+          <h3 class="h5 fw-semibold text-navy mb-2">Read Tailored Briefings</h3>
+          <p class="text-secondary small mb-0">
+            Our automation pipeline curates technology updates and generates profession-specific explanations alongside general summaries.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="surface-card p-4 h-100">
+          <div class="step-badge mb-3">3</div>
+          <h3 class="h5 fw-semibold text-navy mb-2">Explore &amp; React</h3>
+          <p class="text-secondary small mb-0">
+            Filter updates by category, trace back to original sources, and highlight impactful breakthroughs with Fire reactions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Personalized Technology Intelligence -->
+<section class="py-5 bg-white border-top border-bottom">
+  <div class="container">
     <div class="row align-items-center gy-4">
-      <div class="col-lg-5">
-        <h2 class="h3 fw-bold text-navy mb-3">Personalized Technology Intelligence</h2>
+      <div class="col-lg-6">
+        <span class="section-eyebrow">Personalized Technology Intelligence</span>
+        <h2 class="h3 fw-bold text-navy mt-2 mb-3">
+          Context that matches how you actually work
+        </h2>
         <p class="text-secondary mb-3">
-          Instead of sifting through jargon written for someone else's field, Mr.CODE pairs every update's general summary with a focused explanation matched to your profile.
+          The same breakthrough carries completely different opportunities depending on your role. Mr.CODE keeps the original source and general summary transparent while highlighting why an update matters to you.
         </p>
-        <ul class="list-unstyled d-grid gap-2 small text-secondary mb-0">
-          <li><i class="bi bi-check-circle-fill text-primary-blue me-2"></i>Strict profession matching — never substitutes another role's explanation</li>
-          <li><i class="bi bi-check-circle-fill text-primary-blue me-2"></i>Direct access to original sources for deeper reading</li>
-          <li><i class="bi bi-check-circle-fill text-primary-blue me-2"></i>Clean, distraction-free reading dashboard</li>
+        <ul class="list-unstyled text-secondary small d-grid gap-2 mb-0">
+          <li><i class="bi bi-check2-circle text-primary-blue me-2"></i>General summary plus clear original source attribution on every article.</li>
+          <li><i class="bi bi-check2-circle text-primary-blue me-2"></i>Dedicated profession-specific explanation section when available.</li>
+          <li><i class="bi bi-check2-circle text-primary-blue me-2"></i>Update your profession or interests anytime as your goals evolve.</li>
         </ul>
       </div>
-
-      <div class="col-lg-7">
+      <div class="col-lg-6">
         <div class="surface-card p-4">
-          <div class="small fw-semibold text-uppercase text-secondary mb-3">
-            Supported Professional Categories
+          <div class="explanation-callout p-3 mb-3">
+            <div class="small fw-semibold text-navy mb-1">Why This Matters for You</div>
+            <p class="small text-secondary mb-0">
+              Each update is matched strictly to your selected profession — never substituted with an unrelated field's commentary.
+            </p>
           </div>
-          <div class="row g-3">
-            {% for prof in professions %}
-              <div class="col-sm-6">
-                <div class="profession-tile p-3 h-100">
-                  <div class="fw-semibold text-navy small mb-1">
-                    <i class="bi bi-person-workspace text-primary-blue me-1"></i>
-                    {{ prof.name }}
-                  </div>
-                  {% if prof.description %}
-                    <p class="text-secondary mb-0" style="font-size: 0.82rem;">{{ prof.description }}</p>
-                  {% endif %}
-                </div>
-              </div>
-            {% empty %}
-              <div class="col-12 text-secondary small">
-                Profession categories are configured in the platform database.
-              </div>
-            {% endfor %}
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge badge-category px-3 py-2">Artificial Intelligence</span>
+            <span class="badge badge-category px-3 py-2">Cybersecurity</span>
+            <span class="badge badge-category px-3 py-2">Cloud &amp; DevOps</span>
+            <span class="badge badge-category px-3 py-2">Education Tech</span>
           </div>
         </div>
       </div>
@@ -163,16 +178,48 @@
   </div>
 </section>
 
+<!-- Supported Professional Categories -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="section-eyebrow">Supported Professions</span>
+      <h2 class="h3 fw-bold text-navy mt-2">Built for diverse disciplines</h2>
+    </div>
+    <div class="row g-3">
+      {% for profession in professions %}
+        <div class="col-sm-6 col-lg-4">
+          <div class="surface-card p-4 h-100">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="profession-icon-box">
+                <i class="bi bi-person-badge"></i>
+              </span>
+              <h3 class="h6 fw-semibold text-navy mb-0">{{ profession.name }}</h3>
+            </div>
+            <p class="text-secondary small mb-0">
+              {{ profession.description|default:"Tailored technology explanations aligned to your profession." }}
+            </p>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12">
+          {% include "components/empty_state.html" with title="Professions loading" message="No active professions are configured yet." %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
 <section class="py-5 bg-white border-top">
   <div class="container">
-    <div class="cta-banner p-4 p-md-5 d-flex flex-wrap align-items-center justify-content-between gap-3">
-      <div>
-        <h2 class="h4 fw-bold text-white mb-1">Ready to explore technology through your profession?</h2>
-        <p class="text-white-50 small mb-0">Create your free Mr.CODE account and personalize your feed in under a minute.</p>
-      </div>
-      <div class="d-flex flex-wrap gap-2">
-        <a href="{% url 'portal:register' %}" class="btn btn-accent-blue px-4">Get Started</a>
-        <a href="{% url 'portal:login' %}" class="btn btn-outline-light px-4">Sign In</a>
+    <div class="landing-cta p-4 p-md-5 text-center">
+      <h2 class="h3 fw-bold text-white mb-2">Ready for clearer technology intelligence?</h2>
+      <p class="text-white opacity-75 mb-4 mx-auto" style="max-width: 540px;">
+        Join Mr.CODE Portal and start exploring technology updates translated for your profession.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a href="{% url 'portal:register' %}" class="btn btn-accent-blue btn-lg px-4">Get Started</a>
+        <a href="{% url 'portal:login' %}" class="btn btn-outline-light btn-lg px-4">Sign In</a>
       </div>
     </div>
   </div>

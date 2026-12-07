@@ -208,19 +208,46 @@
 }
 
 /* Landing Page */
-.badge-pill-soft {
-  background-color: var(--mrcode-light-blue);
-  color: var(--mrcode-navy);
-  border: 1px solid #CFE3F5;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 500;
+.landing-hero {
+  background-color: var(--mrcode-bg);
 }
 
-.hero-node-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
+.section-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mrcode-blue);
+}
+
+.visual-source-box {
+  background-color: var(--mrcode-bg);
+  border: 1px solid var(--mrcode-border);
+  border-radius: 8px;
+}
+
+.visual-lens-card {
+  background-color: var(--mrcode-light-blue);
+  border: 1px solid #D4E4F4;
+  border-radius: 8px;
+}
+
+.step-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: var(--mrcode-navy);
+  color: #FFFFFF;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profession-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   background-color: var(--mrcode-light-blue);
   color: var(--mrcode-blue);
   display: inline-flex;
@@ -228,32 +255,7 @@
   justify-content: center;
 }
 
-.hero-lens-item {
-  background-color: var(--mrcode-bg);
-  border: 1px solid var(--mrcode-border);
-  border-radius: 8px;
-}
-
-.step-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background-color: var(--mrcode-light-blue);
-  color: var(--mrcode-navy);
-  font-weight: 700;
-  font-size: 0.85rem;
-}
-
-.profession-tile {
-  background-color: var(--mrcode-bg);
-  border: 1px solid var(--mrcode-border);
-  border-radius: 8px;
-}
-
-.cta-banner {
+.landing-cta {
   background-color: var(--mrcode-navy);
   border-radius: 12px;
 }
