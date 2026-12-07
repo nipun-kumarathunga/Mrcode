@@ -236,9 +236,17 @@ class PortalEndToEndJourneyTests(TestCase):
         # Draft update returns 404
         self.assertEqual(self.client.get(f"/updates/{self.draft_update.id}/").status_code, 404)
 
-        # 9. Profile update & password change & logout
+        # 9. Profile view, edit profile, password change & logout
+        profile_view_page = self.client.get("/profile/")
+        self.assertEqual(profile_view_page.status_code, 200)
+        self.assertContains(profile_view_page, "Sharuk Presenter")
+        self.assertContains(profile_view_page, "/profile/edit/")
+
+        edit_page = self.client.get("/profile/edit/")
+        self.assertEqual(edit_page.status_code, 200)
+
         profile_update = self.client.post(
-            "/profile/",
+            "/profile/edit/",
             {
                 "action": "update_profile",
                 "full_name": "Sharuk Updated",
@@ -250,9 +258,10 @@ class PortalEndToEndJourneyTests(TestCase):
         profile_page = self.client.get("/profile/")
         self.assertContains(profile_page, "Sharuk Updated")
         self.assertContains(profile_page, "Healthcare Professional")
+        self.assertContains(profile_page, "Health AI")
 
         pw_change = self.client.post(
-            "/profile/",
+            "/profile/edit/",
             {
                 "action": "change_password",
                 "current_password": "StrongPortalPass!2027",
@@ -260,7 +269,7 @@ class PortalEndToEndJourneyTests(TestCase):
                 "confirm_password": "BrandNewPass!2027",
             },
         )
-        self.assertRedirects(pw_change, "/profile/")
+        self.assertRedirects(pw_change, "/profile/edit/")
 
         logout_resp = self.client.post("/auth/logout/")
         self.assertRedirects(logout_resp, "/")

@@ -484,7 +484,21 @@ def toggle_reaction_view(request, pk: int):
 
 @verified_login_required
 def profile_view(request):
-    """User profile page with profile edit and password change forms."""
+    """Display the authenticated user's profile overview."""
+    profile = get_or_create_user_profile(request.user)
+    return render(
+        request,
+        "profiles/profile.html",
+        {
+            "profile": profile,
+            "interests": [i.name for i in profile.interests.all()],
+        },
+    )
+
+
+@verified_login_required
+def profile_edit_view(request):
+    """Edit profile details, profession, interests, avatar, and password settings."""
     profile = get_or_create_user_profile(request.user)
     profile_form = ProfileUpdateForm(
         initial={
@@ -533,11 +547,11 @@ def profile_view(request):
                         backend="apps.accounts.backends.UsernameOrEmailBackend",
                     )
                     messages.success(request, "Password changed successfully.")
-                    return redirect("portal:profile")
+                    return redirect("portal:profile-edit")
 
     return render(
         request,
-        "portal/profile.html",
+        "profiles/edit_profile.html",
         {
             "profile": profile,
             "interests": [i.name for i in profile.interests.all()],
