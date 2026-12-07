@@ -85,7 +85,10 @@ class FrontendRefinementAndResponsiveTests(TestCase):
             self.assertContains(resp, "/static/css/components.css")
             self.assertContains(resp, "/static/css/responsive.css")
             self.assertContains(resp, "/static/js/main.js")
-            self.assertContains(resp, "navbar-toggler")
+            if url == "/":
+                self.assertNotContains(resp, "navbar-mrcode")
+            else:
+                self.assertContains(resp, "navbar-toggler")
 
     def test_unverified_user_blocked_from_all_protected_pages(self):
         protected_pages = [

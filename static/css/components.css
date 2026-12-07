@@ -213,7 +213,7 @@
 }
 
 .min-vh-hero {
-  min-height: calc(100vh - 76px);
+  min-height: 100vh;
 }
 
 .tech-bg-canvas {
