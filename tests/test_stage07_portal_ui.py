@@ -150,7 +150,12 @@ class PortalEndToEndJourneyTests(TestCase):
         )
         self.assertRedirects(login_resp, "/profile/complete/")
 
-        # 6. Complete profile -> redirected to dashboard
+        # 6. Complete profile via onboarding page -> redirected to dashboard
+        onboarding_page = self.client.get("/profile/complete/")
+        self.assertEqual(onboarding_page.status_code, 200)
+        self.assertContains(onboarding_page, "Tailor Mr.CODE to Your Profession")
+        self.assertContains(onboarding_page, "Software Developer")
+
         complete_resp = self.client.post(
             "/profile/complete/",
             {

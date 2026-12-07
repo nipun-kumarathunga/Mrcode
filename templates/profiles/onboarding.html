@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Complete Your Profile — Mr.CODE Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-3">
+  <div class="col-lg-8">
+    <div class="surface-card p-4 p-md-5">
+      <div class="mb-4">
+        <span class="section-eyebrow">Step 1 of 1 · Personalization Setup</span>
+        <h1 class="h3 fw-bold text-navy mt-1 mb-2">Tailor Mr.CODE to Your Profession</h1>
+        <p class="text-secondary mb-0">
+          Your selected profession determines how AI-generated explanations translate each technology update for your daily work, studies, or business.
+        </p>
+      </div>
+
+      {% include "components/form_errors.html" with form=form %}
+
+      <form method="post" data-loading="true" novalidate>
+        {% csrf_token %}
+
+        <div class="mb-4">
+          <label for="{{ form.full_name.id_for_label }}" class="form-label fw-semibold text-navy">
+            {{ form.full_name.label }}
+          </label>
+          {{ form.full_name }}
+          {% if form.full_name.errors %}
+            <div class="text-danger small mt-1">{{ form.full_name.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <label class="form-label fw-semibold text-navy mb-0">Select Your Profession</label>
+            <span class="small text-secondary">Required for personalized explanations</span>
+          </div>
+
+          <div class="row g-2">
+            {% with selected_val=form.profession.value|stringformat:"s" %}
+              {% for prof in professions %}
+                <div class="col-md-6">
+                  <label class="profession-choice-card p-3 h-100 d-block">
+                    <input
+                      type="radio"
+                      name="profession"
+                      value="{{ prof.id }}"
+                      class="form-check-input me-2"
+                      {% if selected_val == prof.id|stringformat:"s" %}checked{% endif %}
+                      required
+                    >
+                    <span class="fw-semibold text-navy">{{ prof.name }}</span>
+                    {% if prof.description %}
+                      <span class="d-block small text-secondary mt-1 ms-4">{{ prof.description }}</span>
+                    {% endif %}
+                  </label>
+                </div>
+              {% endfor %}
+            {% endwith %}
+          </div>
+          {% if form.profession.errors %}
+            <div class="text-danger small mt-2">{{ form.profession.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-4">
+          <label for="{{ form.interests.id_for_label }}" class="form-label fw-semibold text-navy">
+            {{ form.interests.label }} <span class="text-secondary fw-normal small">(Optional)</span>
+          </label>
+          {{ form.interests }}
+          {% if form.interests.help_text %}
+            <div class="form-text">{{ form.interests.help_text }}</div>
+          {% endif %}
+          <div class="d-flex flex-wrap gap-1 mt-2" aria-label="Suggested topics">
+            {% for topic in suggested_topics %}
+              <button type="button" class="btn btn-sm btn-light border js-topic-chip" data-topic="{{ topic }}">
+                + {{ topic }}
+              </button>
+            {% endfor %}
+          </div>
+          {% if form.interests.errors %}
+            <div class="text-danger small mt-1">{{ form.interests.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top">
+          <span class="small text-secondary">
+            <i class="bi bi-info-circle me-1"></i>You can change your profession and interests anytime in Profile.
+          </span>
+          <button type="submit" class="btn btn-primary-navy px-4 py-2" data-loading-text="Saving profile...">
+            Save &amp; Continue to Dashboard <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.querySelectorAll(".js-topic-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const input = document.getElementById("{{ form.interests.id_for_label }}");
+      if (!input) return;
+      const topic = btn.dataset.topic;
+      const existing = input.value.split(",").map((s) => s.trim()).filter(Boolean);
+      if (!existing.some((item) => item.toLowerCase() === topic.toLowerCase())) {
+        existing.push(topic);
+        input.value = existing.join(", ");
+      }
+      btn.classList.add("disabled");
+    });
+  });
+</script>
+{% endblock %}

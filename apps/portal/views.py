@@ -316,10 +316,26 @@ def profile_completion_view(request):
             }
         )
 
+    professions = Profession.objects.filter(is_active=True).order_by(
+        "display_order", "name"
+    )
+    suggested_topics = [
+        "Artificial Intelligence",
+        "Cloud & DevOps",
+        "Cybersecurity",
+        "Healthcare Tech",
+        "EdTech",
+        "Business Automation",
+    ]
     return render(
         request,
-        "portal/profile_complete.html",
-        {"form": form, "profile": profile},
+        "profiles/onboarding.html",
+        {
+            "form": form,
+            "profile": profile,
+            "professions": professions,
+            "suggested_topics": suggested_topics,
+        },
     )
 
 

@@ -259,3 +259,21 @@
   background-color: var(--mrcode-navy);
   border-radius: 12px;
 }
+
+/* Onboarding Profession Choice Cards */
+.profession-choice-card {
+  background-color: var(--mrcode-surface);
+  border: 1px solid var(--mrcode-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.profession-choice-card:hover {
+  border-color: var(--mrcode-blue);
+}
+
+.profession-choice-card:has(input:checked) {
+  background-color: var(--mrcode-light-blue);
+  border-color: var(--mrcode-blue);
+}
