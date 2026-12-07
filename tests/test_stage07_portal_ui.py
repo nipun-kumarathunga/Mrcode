@@ -166,15 +166,25 @@ class PortalEndToEndJourneyTests(TestCase):
         )
         self.assertRedirects(complete_resp, "/dashboard/")
 
-        # 7. Dashboard shows profession, personalized explanation, and unavailable notice
+        # 7. Dashboard shows greeting, featured update, profession, and empty state on miss
         dash = self.client.get("/dashboard/")
         self.assertEqual(dash.status_code, 200)
         self.assertContains(dash, "Sharuk Presenter")
+        self.assertContains(dash, "Featured Update")
         self.assertContains(dash, "Software Developer")
         self.assertContains(dash, "Developer Testing Workflow")
         self.assertContains(dash, "Clinical EHR Interoperability Standard")
         self.assertNotContains(dash, "Clinicians gain faster lab record access")
         self.assertNotContains(dash, "Hidden Draft Article")
+
+        empty_dash = self.client.get("/dashboard/?search=nonexistent-keyword-xyz")
+        self.assertEqual(empty_dash.status_code, 200)
+        self.assertContains(empty_dash, "No updates match your filters")
+
+        updates_list = self.client.get("/updates/")
+        self.assertEqual(updates_list.status_code, 200)
+        self.assertContains(updates_list, "All Technology Updates")
+        self.assertContains(updates_list, "AI Testing Agents in Django")
 
         # 8. Update detail page and Fire reaction toggle
         detail_url = f"/updates/{self.explained_update.id}/"

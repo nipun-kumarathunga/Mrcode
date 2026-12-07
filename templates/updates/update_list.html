@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Technology Updates — Mr.CODE Portal{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 fw-bold text-navy mb-1">All Technology Updates</h1>
+    <p class="text-secondary small mb-0">
+      Browse all published updates in chronological order with explanations tailored for
+      <strong>{{ profession.name|default:"your profession" }}</strong>.
+    </p>
+  </div>
+  <a href="{% url 'portal:dashboard' %}" class="btn btn-sm btn-outline-navy">
+    <i class="bi bi-grid-1x2 me-1"></i>Back to Personalized Dashboard
+  </a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-3">
+    {% include "components/sidebar.html" %}
+  </div>
+
+  <div class="col-lg-9">
+    <div class="surface-card p-3 mb-4">
+      <form id="dashboardFilterForm" method="get" class="row g-2 align-items-center">
+        <div class="col-md-7">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0 text-secondary">
+              <i class="bi bi-search"></i>
+            </span>
+            <input
+              type="text"
+              name="search"
+              value="{{ search_query }}"
+              class="form-control border-start-0"
+              placeholder="Search updates by title, summary, or source..."
+              aria-label="Search updates"
+            >
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select name="category" class="form-select" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+              <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2 d-grid">
+          <button type="submit" class="btn btn-primary-navy">Search</button>
+        </div>
+      </form>
+    </div>
+
+    {% if feed_items %}
+      <div class="row g-3">
+        {% for entry in feed_items %}
+          <div class="col-12">
+            {% include "components/update_card.html" with update=entry.update explanation=entry.explanation profession=profession %}
+          </div>
+        {% endfor %}
+      </div>
+      {% include "components/pagination.html" %}
+    {% else %}
+      {% url 'portal:update-list' as list_reset_url %}
+      {% include "components/empty_state.html" with icon="bi-search" title="No published updates found" message="No technology updates matched your current search or category selection." reset_url=list_reset_url reset_label="View All Updates" %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

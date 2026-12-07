@@ -15,6 +15,7 @@ from .views import (
     register_view,
     toggle_reaction_view,
     update_detail_view,
+    update_list_view,
     verification_pending_view,
     verify_email_result_view,
 )
@@ -54,6 +55,7 @@ urlpatterns = [
     path("profile/complete/", profile_completion_view, name="profile-complete"),
     path("profile/", profile_view, name="profile"),
     path("dashboard/", dashboard_view, name="dashboard"),
+    path("updates/", update_list_view, name="update-list"),
     path("updates/<int:pk>/", update_detail_view, name="update-detail"),
     path("updates/<int:pk>/react/", toggle_reaction_view, name="update-react"),
 ]

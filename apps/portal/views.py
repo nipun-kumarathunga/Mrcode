@@ -11,6 +11,7 @@ from django.contrib.auth import logout as auth_logout
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.core.paginator import Paginator
 from django.shortcuts import redirect, render
+from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
@@ -38,6 +39,7 @@ from apps.updates.services import (
     get_personalized_updates_queryset,
     get_published_categories,
     get_published_update_detail,
+    get_published_updates_queryset,
 )
 
 from .decorators import verified_login_required
@@ -339,6 +341,25 @@ def profile_completion_view(request):
     )
 
 
+def _time_of_day_greeting() -> str:
+    hour = timezone.localtime().hour
+    if 5 <= hour < 12:
+        return "Good morning"
+    if 12 <= hour < 17:
+        return "Good afternoon"
+    return "Good evening"
+
+
+def _build_feed_entries(updates, profession) -> list[dict]:
+    return [
+        {
+            "update": item,
+            "explanation": get_explanation_for_profession(item, profession),
+        }
+        for item in updates
+    ]
+
+
 @verified_login_required
 def dashboard_view(request):
     """Personalized technology intelligence dashboard."""
@@ -357,30 +378,76 @@ def dashboard_view(request):
         search=search or None,
         only_with_explanation=only_with_explanation,
     )
-    paginator = Paginator(queryset, 6)
-    page_obj = paginator.get_page(request.GET.get("page"))
 
-    feed_items = [
-        {
-            "update": item,
-            "explanation": get_explanation_for_profession(item, profession),
-        }
-        for item in page_obj.object_list
-    ]
+    page_number = request.GET.get("page") or "1"
+    featured_item = None
+    feed_queryset = queryset
+    if (
+        not category
+        and not search
+        and not only_with_explanation
+        and str(page_number) == "1"
+    ):
+        featured_obj = queryset.first()
+        if featured_obj is not None:
+            featured_item = {
+                "update": featured_obj,
+                "explanation": get_explanation_for_profession(featured_obj, profession),
+            }
+            feed_queryset = queryset.exclude(pk=featured_obj.pk)
+
+    paginator = Paginator(feed_queryset, 6)
+    page_obj = paginator.get_page(page_number)
 
     return render(
         request,
-        "portal/dashboard.html",
+        "dashboard/dashboard.html",
         {
+            "greeting": _time_of_day_greeting(),
             "profile": profile,
             "profession": profession,
             "interests": [i.name for i in profile.interests.all()],
-            "feed_items": feed_items,
+            "featured_item": featured_item,
+            "feed_items": _build_feed_entries(page_obj.object_list, profession),
             "page_obj": page_obj,
             "categories": get_published_categories(),
             "selected_category": category,
             "search_query": search,
             "only_with_explanation": only_with_explanation,
+        },
+    )
+
+
+@verified_login_required
+def update_list_view(request):
+    """Browse and search all published technology updates."""
+    if needs_profile_completion(request.user):
+        return redirect("portal:profile-complete")
+
+    profile = get_or_create_user_profile(request.user)
+    profession = get_user_profession(request.user)
+    category = request.GET.get("category", "").strip()
+    search = request.GET.get("search", "").strip()
+
+    queryset = get_published_updates_queryset(
+        category=category or None,
+        search=search or None,
+        user=request.user,
+    )
+    paginator = Paginator(queryset, 6)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    return render(
+        request,
+        "updates/update_list.html",
+        {
+            "profile": profile,
+            "profession": profession,
+            "feed_items": _build_feed_entries(page_obj.object_list, profession),
+            "page_obj": page_obj,
+            "categories": get_published_categories(),
+            "selected_category": category,
+            "search_query": search,
         },
     )
 

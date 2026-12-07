@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard — Mr.CODE Portal{% endblock %}
+
+{% block content %}
+<!-- Welcome Header -->
+<section class="surface-card p-4 mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h1 class="h3 fw-bold text-navy mb-1">
+        {{ greeting }}, {{ profile.full_name|default:user.username }}
+      </h1>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="badge badge-profession px-3 py-2">
+          <i class="bi bi-briefcase me-1"></i>
+          {{ profession.name|default:"Profession not selected" }}
+        </span>
+        {% for interest in interests %}
+          <span class="badge bg-light text-secondary border">{{ interest }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{% url 'portal:update-list' %}" class="btn btn-sm btn-outline-navy">
+        <i class="bi bi-newspaper me-1"></i>Browse All Updates
+      </a>
+      <a href="{% url 'portal:profile' %}" class="btn btn-sm btn-primary-navy">
+        <i class="bi bi-sliders me-1"></i>Manage Profession
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="row g-4">
+  <!-- Categories & Profession Sidebar -->
+  <div class="col-lg-3">
+    {% include "components/sidebar.html" %}
+  </div>
+
+  <!-- Main Personalized Content -->
+  <div class="col-lg-9">
+    <!-- Filter & Search Bar -->
+    <div class="surface-card p-3 mb-4">
+      <form id="dashboardFilterForm" method="get" class="row g-2 align-items-center">
+        <div class="col-md-5">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0 text-secondary">
+              <i class="bi bi-search"></i>
+            </span>
+            <input
+              type="text"
+              name="search"
+              value="{{ search_query }}"
+              class="form-control border-start-0"
+              placeholder="Search updates by title or keyword..."
+              aria-label="Search updates"
+            >
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select name="category" class="form-select" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+              <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              name="only_with_explanation"
+              value="1"
+              id="onlyExpCheck"
+              {% if only_with_explanation %}checked{% endif %}
+            >
+            <label class="form-check-label small text-secondary" for="onlyExpCheck">
+              Tailored only
+            </label>
+          </div>
+        </div>
+        <div class="col-md-1 d-grid">
+          <button type="submit" class="btn btn-primary-navy" aria-label="Apply filters">Go</button>
+        </div>
+      </form>
+    </div>
+
+    {% if featured_item %}
+      {% with update=featured_item.update explanation=featured_item.explanation %}
+      <section class="surface-card featured-update-card p-4 mb-4" aria-label="Featured technology update">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="badge bg-primary-subtle text-navy fw-semibold">
+              <i class="bi bi-star-fill text-primary-blue me-1"></i>Featured Update
+            </span>
+            <span class="badge badge-category">{{ update.category }}</span>
+            <span class="small text-secondary">{{ update.source_name }} · {{ update.published_date|date:"M d, Y" }}</span>
+          </div>
+
+          <form
+            method="post"
+            action="{% url 'portal:update-react' update.pk %}"
+            class="js-reaction-form"
+            data-update-id="{{ update.pk }}"
+            data-reacted="{{ update.user_has_reacted|yesno:'true,false' }}"
+          >
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button
+              type="submit"
+              class="btn btn-sm btn-fire {% if update.user_has_reacted %}is-reacted{% endif %}"
+              aria-pressed="{{ update.user_has_reacted|yesno:'true,false' }}"
+            >
+              <i class="bi bi-fire me-1"></i>
+              <span class="js-fire-count">{{ update.fire_count }}</span>
+            </button>
+          </form>
+        </div>
+
+        <h2 class="h4 fw-bold mb-2">
+          <a href="{% url 'portal:update-detail' update.pk %}" class="update-title-link text-decoration-none">
+            {{ update.title }}
+          </a>
+        </h2>
+
+        <p class="text-secondary mb-3">{{ update.short_summary }}</p>
+
+        {% if explanation %}
+          <div class="explanation-callout p-3 mb-3">
+            <div class="small fw-semibold text-navy mb-1">
+              <i class="bi bi-stars text-primary-blue me-1"></i>
+              Why This Matters for {{ profession.name }}{% if explanation.explanation_title %}: {{ explanation.explanation_title }}{% endif %}
+            </div>
+            <p class="small mb-0">{{ explanation.explanation_content|truncatewords:36 }}</p>
+          </div>
+        {% endif %}
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <a href="{% url 'portal:update-detail' update.pk %}" class="btn btn-primary-navy btn-sm px-3">
+            Read More <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a href="{{ update.original_source_url }}" target="_blank" rel="noopener noreferrer" class="small link-accent text-decoration-none">
+            Original Source <i class="bi bi-box-arrow-up-right ms-1"></i>
+          </a>
+        </div>
+      </section>
+      {% endwith %}
+    {% endif %}
+
+    <!-- Personalized Feed -->
+    <section id="updates-feed" aria-label="Personalized technology feed">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold text-navy mb-0">Personalized Technology Feed</h2>
+        {% if selected_category or search_query or only_with_explanation %}
+          <a href="{% url 'portal:dashboard' %}" class="small link-accent text-decoration-none">Reset filters</a>
+        {% endif %}
+      </div>
+
+      {% if feed_items %}
+        <div class="row g-3">
+          {% for entry in feed_items %}
+            <div class="col-12">
+              {% include "components/update_card.html" with update=entry.update explanation=entry.explanation profession=profession %}
+            </div>
+          {% endfor %}
+        </div>
+        {% include "components/pagination.html" %}
+      {% elif not featured_item %}
+        {% url 'portal:dashboard' as dashboard_reset_url %}
+        {% include "components/empty_state.html" with icon="bi-newspaper" title="No updates match your filters" message="Try clearing your search or category filter to explore all published technology updates." reset_url=dashboard_reset_url reset_label="Show All Updates" %}
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}
