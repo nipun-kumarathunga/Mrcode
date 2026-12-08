@@ -47,7 +47,7 @@
           <span
             id="heroTechWord"
             class="tech-decode-word"
-            data-phrases="Mr.CODE Portal|Learn|Understand|Implement|Whole Technology, Here for You."
+            data-phrases="Mr.CODE Portal|Stay Updated|Understand Technology|Grow Your Competency|Whole Technology, Here for You."
           >Mr.CODE Portal</span>
         </h1>
 
@@ -56,10 +56,10 @@
         </p>
 
         <div class="d-flex flex-wrap gap-2">
-          <a href="{% url 'portal:register' %}" class="btn btn-primary-navy btn-lg px-4 btn-mobile-full" data-auth-modal-open="registerModal">
+          <a href="{% url 'portal:register' %}" class="btn btn-primary-navy btn-lg px-4 btn-mobile-full">
             Get Started <i class="bi bi-arrow-right ms-1"></i>
           </a>
-          <a href="{% url 'portal:login' %}" class="btn btn-outline-navy btn-lg px-4 btn-mobile-full" data-auth-modal-open="loginModal">
+          <a href="{% url 'portal:login' %}" class="btn btn-outline-navy btn-lg px-4 btn-mobile-full">
             <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
           </a>
           <a href="#professions" class="btn btn-light border btn-lg px-3 btn-mobile-full">
@@ -128,7 +128,7 @@
         <span class="section-eyebrow">Supported Professions</span>
         <h2 class="h4 fw-bold text-navy mt-1 mb-0">Built for every discipline</h2>
       </div>
-      <a href="{% url 'portal:register' %}" class="btn btn-sm btn-green-accent px-3" data-auth-modal-open="registerModal">Join Now</a>
+      <a href="{% url 'portal:register' %}" class="btn btn-sm btn-green-accent px-3">Join Now</a>
     </div>
 
     <div class="row g-2">
@@ -154,20 +154,6 @@
     </div>
   </div>
 </section>
-
-<!-- Sign In Modal Card -->
-<div id="loginModal" class="auth-modal-overlay" role="dialog" aria-modal="true" aria-label="Sign in to Mr.CODE" hidden>
-  <div class="auth-modal-dialog auth-modal-dialog-sm">
-    {% include "components/login_card.html" with form=login_form modal_id="loginModal" %}
-  </div>
-</div>
-
-<!-- Register Modal Card -->
-<div id="registerModal" class="auth-modal-overlay" role="dialog" aria-modal="true" aria-label="Create Mr.CODE account" hidden>
-  <div class="auth-modal-dialog auth-modal-dialog-md">
-    {% include "components/register_card.html" with form=register_form modal_id="registerModal" %}
-  </div>
-</div>
 {% endblock %}
 
 {% block extra_js %}

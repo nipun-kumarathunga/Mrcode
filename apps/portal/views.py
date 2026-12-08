@@ -75,22 +75,13 @@ def _safe_next_url(request, fallback: str) -> str:
 
 
 def landing_view(request):
-    """Public landing page introducing Mr.CODE Portal with inline auth modal cards."""
+    """Public landing page introducing Mr.CODE Portal."""
     if request.user.is_authenticated and request.user.is_email_verified:
         return redirect("portal:dashboard")
     professions = Profession.objects.filter(is_active=True).order_by(
         "display_order", "name"
     )
-    return render(
-        request,
-        "landing/home.html",
-        {
-            "professions": professions,
-            "login_form": PortalLoginForm(auto_id="login_%s"),
-            "register_form": PortalRegisterForm(auto_id="reg_%s"),
-            "google_oauth_configured": _is_google_oauth_configured(),
-        },
-    )
+    return render(request, "landing/home.html", {"professions": professions})
 
 
 def register_view(request):

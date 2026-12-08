@@ -79,8 +79,6 @@ class PortalEndToEndJourneyTests(TestCase):
         self.assertContains(landing, "techNetworkCanvas")
         self.assertContains(landing, "mr-code-character.png")
         self.assertContains(landing, "/static/js/landing.js")
-        self.assertContains(landing, 'id="loginModal"')
-        self.assertContains(landing, 'id="registerModal"')
         self.assertContains(landing, "Software Developer")
         self.assertContains(landing, "Healthcare Professional")
         self.assertContains(landing, "/auth/register/")

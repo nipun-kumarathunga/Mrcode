@@ -305,90 +305,23 @@
   }
 }
 
-/* Auth Modal Cards & Blurred Backdrop (Landing + Direct Auth Views) */
-.auth-modal-page {
-  min-height: 100vh;
+/* Minimalist Smooth Auth Pages (Matching Landing Aesthetic) */
+.auth-shell {
+  min-height: calc(100vh - 60px);
   background-color: #FFFFFF;
 }
 
-.auth-backdrop-scene {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.auth-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1050;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-  background-color: rgba(16, 43, 80, 0.36);
+.auth-card {
+  background-color: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  opacity: 0;
-  transition: opacity 0.22s ease;
-  overflow-y: auto;
-}
-
-.auth-modal-overlay[hidden] {
-  display: none !important;
-}
-
-.auth-modal-overlay.is-open {
-  opacity: 1;
-}
-
-.auth-modal-dialog {
-  width: 100%;
-  margin: auto;
-  transform: translateY(10px) scale(0.98);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.auth-modal-overlay.is-open .auth-modal-dialog {
-  transform: translateY(0) scale(1);
-}
-
-.auth-modal-dialog-sm {
-  max-width: 420px;
-}
-
-.auth-modal-dialog-md {
-  max-width: 520px;
-}
-
-.auth-modal-card {
-  background-color: #FFFFFF;
   border: 1px solid var(--mrcode-border);
   border-radius: 16px;
-  box-shadow: 0 20px 48px rgba(16, 43, 80, 0.2);
+  box-shadow: 0 12px 32px rgba(16, 43, 80, 0.08);
+  animation: authSmoothIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.auth-modal-close {
-  position: absolute;
-  top: 1.1rem;
-  right: 1.1rem;
-  width: 34px;
-  height: 34px;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--mrcode-text-secondary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease;
-}
-
-.auth-modal-close:hover {
-  background-color: var(--mrcode-light-blue);
-  color: var(--mrcode-navy);
+.auth-brand-mark {
+  background: linear-gradient(135deg, var(--mrcode-blue), var(--mrcode-green));
 }
 
 .auth-submit-btn {
@@ -402,10 +335,20 @@
   box-shadow: 0 6px 16px rgba(16, 43, 80, 0.16);
 }
 
+@keyframes authSmoothIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .auth-modal-overlay,
-  .auth-modal-dialog {
-    transition: none;
+  .auth-card {
+    animation: none;
   }
 }
 

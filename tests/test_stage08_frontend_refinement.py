@@ -85,7 +85,7 @@ class FrontendRefinementAndResponsiveTests(TestCase):
             self.assertContains(resp, "/static/css/components.css")
             self.assertContains(resp, "/static/css/responsive.css")
             self.assertContains(resp, "/static/js/main.js")
-            if url in {"/", "/auth/login/", "/auth/register/"}:
+            if url == "/":
                 self.assertNotContains(resp, "navbar-mrcode")
             else:
                 self.assertContains(resp, "navbar-toggler")
